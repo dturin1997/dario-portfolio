@@ -1,0 +1,66 @@
+:root {
+  /* Colors */
+
+  --background: #151318;
+  --background-secondary: #211d24;
+  --surface: #2a252d;
+
+  --accent: #a64d64;
+  --accent-secondary: #b9876d;
+
+  --foreground: #f4f0eb;
+  --foreground-muted: #c6bec7;
+
+  --border: #403741;
+
+  --accent-hover: #bc637a;
+  --accent-active: #78364b;
+  --focus: #f0a5b8;
+
+  /* Glass surfaces */
+
+  --glass-background: rgb(42 37 45 / 65%);
+  --glass-border: rgb(198 190 199 / 20%);
+  --glass-blur: 16px;
+
+  /* Spacing */
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Border radius */
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Layout */
+
+  --content-max-width: 90rem;
+  --reading-max-width: 45rem;
+  --page-gutter: clamp(1rem, 4vw, 4rem);
+
+  /* Shadows */
+
+  --shadow-surface:
+    0 12px 40px rgb(0 0 0 / 20%);
+
+  --shadow-accent:
+    0 0 24px rgb(166 77 100 / 18%);
+
+  /* Animation */
+
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
