@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-for (const route of ["/", "/resume", "/projects", "/projects/portfolio", "/contact"]) {
+for (const route of ["/", "/resume", "/projects", "/projects/portfolio", "/projects/best-online-shop", "/contact"]) {
   test(route + " has accessible content", async ({ page }) => {
     await page.goto(route);
     await expect(page.locator("main h1")).toBeVisible();
@@ -57,4 +57,27 @@ test("scroll targets clear the mobile tape", async ({ page }) => {
       expect(box.y + box.height).toBeLessThanOrEqual((await navigation.boundingBox())!.y);
     }
   }
+});
+
+test("Best Online Shop is filterable and links directly to the demo", async ({ page }) => {
+  const demo = "https://mern.djturin.dev/";
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/projects");
+  const shop = page.getByRole("article").filter({ hasText: "Best Online Shop" });
+  await expect(shop).toBeVisible();
+  await page.getByRole("button", { name: "Frontend" }).click();
+  await expect(shop).toHaveCount(0);
+  await page.getByRole("button", { name: "Full stack" }).click();
+  await expect(page.getByRole("article")).toHaveCount(1);
+  await expect(shop.getByRole("listitem")).toHaveText(["MongoDB", "Express.js", "React", "Node.js"]);
+  const link = shop.getByRole("link", { name: /View demo/ });
+  await expect(link).toHaveAttribute("href", demo);
+  await shop.getByRole("link", { name: "Best Online Shop", exact: true }).click();
+  await expect(page).toHaveURL("/projects/best-online-shop");
+  await expect(page.getByRole("link", { name: "View demo" })).toHaveAttribute("href", demo);
+  await page.goBack();
+  // Keep the external service out of CI while checking the actual link navigation.
+  await page.route(demo, route => route.fulfill({ contentType: "text/html", body: "" }));
+  await link.click();
+  await expect(page).toHaveURL(demo);
 });
