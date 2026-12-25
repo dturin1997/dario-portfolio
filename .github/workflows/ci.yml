@@ -25,7 +25,11 @@ jobs:
         run: npm run lint
       - name: Type check
         run: npx --no-install tsc --noEmit
-      - name: Unit tests
+      - name: Unit and component tests
         run: npm test
       - name: Production build
         run: npm run build
+      - name: Install browser engines and system libraries
+        run: npx --no-install playwright install --with-deps chromium webkit
+      - name: Browser and accessibility tests
+        run: npm run test:e2e
