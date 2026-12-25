@@ -1,0 +1,6 @@
+import { defineConfig, configDefaults } from "vitest/config";
+
+export default defineConfig({
+  resolve: { tsconfigPaths: true },
+  test: { exclude: [...configDefaults.exclude, "e2e/**"] },
+});

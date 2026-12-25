@@ -300,7 +300,7 @@ export function SemiWheel({
                           x={0}
                           y={15 + lineIndex * 19}
                         >
-                          {line}
+                          {lineIndex > 0 ? " " : ""}{line}
                         </tspan>
                       ),
                     )}
