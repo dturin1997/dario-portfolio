@@ -19,6 +19,7 @@
 }
 
 .svg {
+  position: relative;
   display: block;
 
   width: 100%;
@@ -32,8 +33,14 @@
 /* Background glass */
 
 .glassBackdrop {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  /* Match the 85–250 annulus in the 260-unit half-viewBox. */
+  --origin: left center;
+  mask-image: radial-gradient(circle farthest-side at var(--origin),
+    transparent 32.69%, black 32.69% 96.15%, transparent 96.15%);
 
   background: color-mix(
     in srgb,
@@ -43,6 +50,10 @@
 
   -webkit-backdrop-filter: blur(var(--glass-blur));
   backdrop-filter: blur(var(--glass-blur));
+}
+
+.mobile .glassBackdrop {
+  --origin: center bottom;
 }
 
 /* Continuous wheel surface */
@@ -210,7 +221,9 @@
   -webkit-touch-callout: none;
 }
 
+.sectorLink,
 .sector {
+  touch-action: none;
   -webkit-user-drag: none;
 }
 

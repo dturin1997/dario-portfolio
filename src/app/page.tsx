@@ -7,6 +7,8 @@ import {
 } from "lucide-react";
 
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 
 import { GlassCard } from "@/components/ui/GlassCard";
 
@@ -49,41 +51,45 @@ export default function HomePage() {
       >
         <div>
           <SectionHeading
-            eyebrow="Professional Portfolio"
-            title="Building reliable digital solutions."
-            description="
-              Software and database development,
-              with a focus on structured applications,
-              maintainable code and continuous learning.
-            "
+            eyebrow="About Me"
+            title={siteConfig.name}
+            description={siteConfig.title}
           />
 
-          <Link
-            href="/projects"
-            className="
-              mt-8
-              inline-flex
-              min-h-12
-              items-center
-              gap-3
-              rounded-lg
-              border
-              border-accent
-              bg-accent-active
-              px-6
-              py-3
-              font-medium
-              transition-colors
-              hover:bg-surface
-            "
-          >
-            Explore Projects
+          <p className="mt-5 max-w-prose leading-relaxed text-muted">
+            Based in {siteConfig.location}, I focus on maintainable software
+            and relational databases. I use SQL and PL/SQL and design
+            applications around reusable components.
+          </p>
 
-            <ArrowRight
-              aria-hidden="true"
-              className="size-5"
-            />
-          </Link>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <Link
+              href="/projects"
+              className="
+                inline-flex
+                min-h-12
+                items-center
+                gap-3
+                rounded-lg
+                border
+                border-accent
+                bg-accent-active
+                px-6
+                py-3
+                font-medium
+                transition-colors
+                hover:bg-surface
+              "
+            >
+              Explore Projects
+
+              <ArrowRight
+                aria-hidden="true"
+                className="size-5"
+              />
+            </Link>
+            <SocialLinks />
+          </div>
         </div>
 
         <GlassCard className="mx-auto w-full max-w-md">

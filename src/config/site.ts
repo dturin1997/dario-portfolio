@@ -7,6 +7,7 @@ export const siteConfig = {
     "Professional portfolio of Dario Turin, focused on software development, databases, and reliable technical solutions.",
 
   url: "https://djturin.dev",
+  resumePdf: undefined as string | undefined, // Set only after publication approval.
 
   location: "Tulsa, Oklahoma, United States",
 
