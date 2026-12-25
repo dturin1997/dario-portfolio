@@ -23,6 +23,8 @@ jobs:
         run: bash scripts/codex-setup.sh
       - name: Lint
         run: npm run lint
+      - name: Generate Next.js types
+        run: npx --no-install next typegen
       - name: Type check
         run: npx --no-install tsc --noEmit
       - name: Unit tests
