@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { instaverse } from "../projects/catalog";
 import { ResumePdf } from "@/components/ui/ResumePdf";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -63,7 +65,13 @@ export default function ResumePage() {
       </section>
       <section className="space-y-4">
         <h2 className="text-3xl">Selected projects</h2>
-        <p><strong>Instaverse</strong> — A photo-sharing platform where people create accounts, publish photos and interact with posts.</p>
+        <p>
+          <Link className="font-semibold text-focus underline underline-offset-4" href={`/projects/${instaverse.slug}`}>
+            {instaverse.title}
+          </Link>
+          {" — "}A full-stack photo-sharing app built with React, TypeScript, Express and MongoDB.
+          Users can publish, edit and like photo stories.
+        </p>
         <p><strong>Best Online Shop</strong> — An e-commerce application built with MongoDB, Express.js, React and Node.js.</p>
       </section>
       <details className="border-t border-border pt-5">

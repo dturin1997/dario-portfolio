@@ -8,6 +8,7 @@ export type Project = {
   technologies: string[];
   overview: string;
   repository?: string;
+  repositoryLabel?: string;
   demo?: string;
   sections: {
     title: string;
@@ -17,7 +18,38 @@ export type Project = {
   }[];
 };
 
+export const instaverse = {
+  slug: "instaverse",
+  title: "Instaverse",
+  category: "Full stack",
+  status: "Demo available",
+  technologies: ["React", "TypeScript", "Node.js", "Express.js", "MongoDB"],
+  overview: "A photo-sharing app where people publish stories with captions and tags, browse a shared feed and like posts.",
+  demo: "https://instaverse.djturin.dev/",
+  repository: "https://github.com/dturin1997/instaverse-client",
+  repositoryLabel: "View frontend on GitHub",
+  sections: [
+    {
+      title: "Sharing a photo",
+      description: "Anyone can browse the feed. After signing in, people can upload a photo, add a caption and tags, and like stories. Only the author can edit or delete a story.",
+    },
+    {
+      title: "Keeping drafts intact",
+      description: "The React interface switches to a single column below 768 pixels. CSS rearranges the layout without remounting the form, so rotating a phone preserves the draft.",
+    },
+    {
+      title: "Architecture",
+      description: "The React and TypeScript client runs on Vercel. It sends requests through /api to a Node.js and Express service on Railway. The API uses Mongoose to read and write story records in MongoDB.",
+    },
+    {
+      title: "Loading the feed",
+      description: "The API returns stories in batches, newest first. Each response includes a cursor that tells the client where to start the next batch, so it can load older posts without requesting the entire collection.",
+    },
+  ],
+} satisfies Project;
+
 export const projects: Project[] = [
+  instaverse,
   {
     slug: "best-online-shop",
     title: "Best Online Shop",

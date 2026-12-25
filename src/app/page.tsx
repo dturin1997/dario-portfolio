@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 
 import Link from "next/link";
+import { instaverse } from "./projects/catalog";
 import { siteConfig } from "@/config/site";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 
@@ -20,7 +21,14 @@ import portrait from "./dario-turin.webp";
 const developmentAreas = [
   {
     title: "Databases",
-    description: "Microsoft SQL Server for internal applications and MongoDB for web projects.",
+    description: (
+      <>
+        I worked with SQL Server at TIVIT and used MongoDB for the photo feed in{" "}
+        <Link className="text-focus underline underline-offset-4" href={`/projects/${instaverse.slug}`}>
+          {instaverse.title}
+        </Link>.
+      </>
+    ),
     icon: Database,
   },
   {

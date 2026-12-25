@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         description={project.overview}
       />
       <div className="flex flex-wrap gap-6">
-        {project.repository && <a className="underline" href={project.repository}>View source on GitHub</a>}
+        {project.repository && <a className="underline" href={project.repository}>{project.repositoryLabel ?? "View source on GitHub"}</a>}
         {project.demo && <a className="underline" href={project.demo}>View demo</a>}
       </div>
       {project.sections.map(({ title, description, diagram, example }) => (
