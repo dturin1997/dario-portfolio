@@ -1,3 +1,4 @@
+import { ContactForm } from "./ContactForm";
 import type { Metadata } from "next";
 
 import { SectionHeading } from
@@ -17,6 +18,11 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const siteKey = process.env.TURNSTILE_SITE_KEY;
+  const enabled = siteKey && process.env.TURNSTILE_SECRET_KEY &&
+    process.env.TURNSTILE_HOSTNAME && process.env.RESEND_API_KEY &&
+    process.env.CONTACT_FROM && process.env.CONTACT_TO;
+
   return (
     <section className="space-y-8">
       <SectionHeading
@@ -28,29 +34,32 @@ export default function ContactPage() {
         "
       />
 
-      <GlassCard className="max-w-2xl">
-        <h2 className="text-2xl">
-          Professional Connections
-        </h2>
+      <div className="grid max-w-5xl items-start gap-6 xl:grid-cols-2">
+        <GlassCard>
+          <h2 className="text-2xl">
+            Professional Connections
+          </h2>
 
-        <div className="mt-6 flex items-center gap-3">
-          <MapPin
-            aria-hidden="true"
-            className="size-5 shrink-0 text-accent-secondary"
-          />
+          <div className="mt-6 flex items-center gap-3">
+            <MapPin
+              aria-hidden="true"
+              className="size-5 shrink-0 text-accent-secondary"
+            />
 
-          <p className="text-muted">
-            {siteConfig.location}
-          </p>
-        </div>
+            <p className="text-muted">
+              {siteConfig.location}
+            </p>
+          </div>
 
-        <SocialLinks className="mt-6" />
+          <SocialLinks className="mt-6" />
 
-        <p className="mt-6 text-sm text-muted">
-          Additional contact options will be available
-          in a future update.
-        </p>
-      </GlassCard>
+        </GlassCard>
+        {enabled && siteKey && (
+          <GlassCard>
+            <ContactForm siteKey={siteKey} />
+          </GlassCard>
+        )}
+      </div>
     </section>
   );
 }
