@@ -44,6 +44,7 @@ export function Branding() {
 
         <p className="mt-1 text-xs text-muted sm:text-sm">
           {siteConfig.title}
+          <span className="sr-only"> — Home</span>
         </p>
       </div>
     </Link>
