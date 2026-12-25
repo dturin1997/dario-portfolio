@@ -41,11 +41,14 @@
   backdrop-filter: blur(20px);
 }
 
-/* Footer clearance */
+/* Keep scroll targets and the end of the page above fixed navigation. */
+html {
+  --navigation-clearance: calc(7rem + env(safe-area-inset-bottom));
+  scroll-padding-block: 1rem var(--navigation-clearance);
+}
 
 .app-footer-region {
-  padding-bottom:
-    calc(7rem + env(safe-area-inset-bottom));
+  padding-bottom: var(--navigation-clearance);
 }
 
 /* Desktop layout */
@@ -75,6 +78,10 @@
     background: transparent;
 
     backdrop-filter: none;
+  }
+
+  html {
+    scroll-padding-bottom: 1rem;
   }
 
   .app-footer-region {
@@ -109,9 +116,8 @@
       max(0.25rem, env(safe-area-inset-bottom));
   }
 
-  .app-footer-region {
-    padding-bottom:
-      calc(4.5rem + env(safe-area-inset-bottom));
+  html {
+    --navigation-clearance: calc(4.5rem + env(safe-area-inset-bottom));
   }
 }
 
@@ -215,14 +221,11 @@
     pointer-events: none;
   }
 
-  .app-footer-region {
-    padding-bottom:
-      calc(14rem + env(safe-area-inset-bottom));
-  }
-
   html {
-    scroll-padding-bottom:
-      calc(14rem + env(safe-area-inset-bottom));
+    /* The mobile SVG is half as tall as its width, capped at 420px. */
+    --navigation-clearance: calc(
+      min(50vw - 0.5rem, 210px) + 1rem + env(safe-area-inset-bottom)
+    );
   }
 }
 

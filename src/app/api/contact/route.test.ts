@@ -1,0 +1,48 @@
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { POST } from "./route";
+
+const provider = vi.fn();
+const valid = { success: true, hostname: "example.org", action: "contact" };
+
+beforeEach(() => {
+  provider.mockReset();
+  vi.stubGlobal("fetch", provider);
+  for (const key of ["TURNSTILE_SECRET_KEY", "RESEND_API_KEY", "CONTACT_FROM", "CONTACT_TO"]) {
+    vi.stubEnv(key, "fixture");
+  }
+  vi.stubEnv("TURNSTILE_HOSTNAME", valid.hostname);
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+});
+
+function submit(email = "sender@example.org") {
+  return POST(new Request("https://example.org/api/contact", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email, name: "Test", subject: "Hello", message: "Test", "cf-turnstile-response": "token" }),
+  }));
+}
+
+test("rejects invalid input and unavailable delivery before calling providers", async () => {
+  expect((await submit("bad")).status).toBe(400);
+  vi.stubEnv("RESEND_API_KEY", "");
+  expect((await submit()).status).toBe(503);
+  expect(provider).not.toHaveBeenCalled();
+});
+
+test("blocks tokens from a different hostname", async () => {
+  provider.mockResolvedValueOnce(Response.json({ ...valid, hostname: "other.example" }));
+  expect((await submit()).status).toBe(403);
+  expect(provider).toHaveBeenCalledTimes(1);
+});
+
+test("requires a provider id before accepting mail", async () => {
+  for (const status of [502, 202]) {
+    provider.mockResolvedValueOnce(Response.json(valid))
+      .mockResolvedValueOnce(Response.json(status === 202 ? { id: "fixture" } : {}));
+    expect((await submit()).status).toBe(status);
+  }
+});
