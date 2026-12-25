@@ -3,6 +3,7 @@ import { Suspense, type ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
+import { NavigationTape } from "@/components/navigation/NavigationTape";
 import { TemporaryNavigation } from
   "@/components/navigation/TemporaryNavigation";
 
@@ -37,8 +38,8 @@ export function AppShell({
               <SemiWheel orientation="desktop" />
             </div>
 
-            <div className="semi-wheel-mobile-preview">
-              <SemiWheel orientation="mobile" />
+            <div className="mobile-navigation">
+              <NavigationTape />
             </div>
 
             <div className="navigation-fallback">

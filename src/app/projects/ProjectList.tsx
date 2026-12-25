@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -23,6 +24,16 @@ function ProjectCard({ project }: { project: Summary }) {
             <li className="rounded-full border border-border px-3 py-1 text-sm" key={tech}>{tech}</li>
           ))}
         </ul>
+        {project.demo && (
+          <a
+            href={project.demo}
+            className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-accent-active px-5 font-medium transition-colors hover:bg-surface"
+          >
+            View demo
+            <span className="sr-only"> for {project.title}</span>
+            <ArrowUpRight aria-hidden="true" size={18} />
+          </a>
+        )}
       </article>
     </GlassCard>
   );

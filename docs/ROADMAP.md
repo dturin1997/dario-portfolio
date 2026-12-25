@@ -5,14 +5,14 @@ Baseline: migration from feature/semi-wheel-navigation commit 4f80357. Repositor
 | Milestone | Status | Remaining work |
 | --- | --- | --- |
 | 1 Setup, layout, design system | Implemented | Regression checks |
-| 2 Semi-wheel navigation | Partial | Verify drag and sharpness on physical iPhone after capture and backdrop changes |
+| 2 Desktop wheel and mobile tape | Partial | Verify dragging and snapping on a physical phone in both orientations |
 | 3 About Me | Implemented | Review portrait and biography in preview |
 | 4 Resume | Implemented | Keep HTML and the approved ATS PDF synchronized |
 | 5 Projects | Partial | Approved database case studies, diagrams and results |
 | 6 Contact | Partial | Configure Turnstile and Resend, verify delivery |
 | 7 Testing and deployment | Partial | Physical device testing, preview review and approved production release |
 
-The catalog documents the portfolio itself. The project data model accepts diagrams, Oracle SQL, PL/SQL, schemas and plans. Keep unpublished work out of the catalog. The contact form opens an email draft until direct delivery is configured. See DEVELOPMENT-ENVIRONMENT.md for browser testing and contact configuration.
+The catalog includes Best Online Shop and the portfolio itself. The project data model accepts diagrams, Oracle SQL, PL/SQL, schemas and plans. Keep unpublished work out of the catalog. The contact form opens an email draft until direct delivery is configured. See DEVELOPMENT-ENVIRONMENT.md for browser testing and contact configuration.
 
 ## Remaining checks
 
