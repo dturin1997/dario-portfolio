@@ -12,7 +12,7 @@ Baseline: migration from feature/semi-wheel-navigation commit 4f80357. Repositor
 | 6 Contact | Partial | Configure Turnstile and Resend, verify delivery |
 | 7 Testing and deployment | Partial | Physical device testing, preview review and approved production release |
 
-The catalog includes Best Online Shop and the portfolio itself. The project data model accepts diagrams, Oracle SQL, PL/SQL, schemas and plans. Keep unpublished work out of the catalog. The contact form opens an email draft until direct delivery is configured. See DEVELOPMENT-ENVIRONMENT.md for browser testing and contact configuration.
+The catalog includes Instaverse, Best Online Shop and the portfolio itself. The project data model accepts diagrams, Oracle SQL, PL/SQL, schemas and plans. Keep unpublished work out of the catalog. The contact form opens an email draft until direct delivery is configured. See DEVELOPMENT-ENVIRONMENT.md for browser testing and contact configuration.
 
 ## Remaining checks
 
