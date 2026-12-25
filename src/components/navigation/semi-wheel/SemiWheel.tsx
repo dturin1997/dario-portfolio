@@ -2,7 +2,10 @@
 
 import { useId } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import {
+  usePathname,
+  useRouter,
+} from "next/navigation";
 
 import { CodeXml } from "lucide-react";
 
@@ -23,7 +26,13 @@ import {
 
 import {
   getVisibleSectorPositions,
+  getIndexFromRotation,
+  snapRotation,
 } from "./semi-wheel.rotation";
+
+import {
+  useSemiWheelGesture,
+} from "./useSemiWheelGesture";
 
 import styles from "./SemiWheel.module.css";
 
@@ -35,6 +44,8 @@ export function SemiWheel({
   orientation = "desktop",
 }: SemiWheelProps) {
   const pathname = usePathname();
+  
+  const router = useRouter();
 
   const clipId = useId();
 
@@ -74,12 +85,52 @@ export function SemiWheel({
     activeIndex >= 0
       ? -activeIndex * sectionAngle
       : 0;
+  
+      /**
+       * Selects the nearest navigation section
+       * after a completed drag gesture.
+       */
+      function handleGestureComplete(
+        finalRotation: number,
+      ) {
+        const snappedRotation = snapRotation(
+          finalRotation,
+          sectionAngle,
+        );
+
+        const targetIndex = getIndexFromRotation(
+          snappedRotation,
+          sectionAngle,
+          navigationItems.length,
+        );
+
+        const targetItem =
+          navigationItems[targetIndex];
+
+        if (targetIndex === activeIndex) {
+          return;
+        }
+
+        router.push(targetItem.href);
+      }
+
+  const {
+    phase,
+    visualRotation,
+    handlers,
+  } = useSemiWheelGesture({
+    center: layout.center,
+
+    rotation,
+
+    onGestureComplete: handleGestureComplete,
+  });
 
   /**
    * Calculate the currently visible sector positions.
    */
   const visibleSectors = getVisibleSectorPositions(
-    rotation,
+    visualRotation,
     layout.startAngle,
     visibleAngle,
     navigationItems.length,
@@ -103,7 +154,10 @@ export function SemiWheel({
         viewBox={layout.viewBox}
         xmlns="http://www.w3.org/2000/svg"
         aria-label="Semi-wheel navigation"
-        data-rotation={rotation}
+        data-rotation={visualRotation}
+        data-gesture-phase={phase}
+        onDragStart={(event) => event.preventDefault()}
+        {...handlers}
       >
         {/* Glass clipping geometry */}
 
@@ -141,6 +195,35 @@ export function SemiWheel({
           {visibleSectors.map((sector) => {
             const item = navigationItems[sector.index];
 
+            /**
+             * Find the instance with the largest
+             * visible angular width.
+             *
+             * When both instances have equal width,
+             * the first instance is selected.
+             */
+            const primaryInstance = visibleSectors
+              .filter(
+                (candidate) =>
+                  candidate.index === sector.index,
+              )
+              .reduce((largest, candidate) => {
+                const largestWidth =
+                  largest.visibleEndAngle -
+                  largest.visibleStartAngle;
+
+                const candidateWidth =
+                  candidate.visibleEndAngle -
+                  candidate.visibleStartAngle;
+
+                return candidateWidth > largestWidth
+                  ? candidate
+                  : largest;
+              });
+
+            const isPrimaryInstance =
+              sector === primaryInstance;
+
             const startAngle =
               sector.startAngle + sectionGap / 2;
 
@@ -168,28 +251,24 @@ export function SemiWheel({
 
             const labelLines = item.label.split(" ");
 
-            return (
-              <Link
-                key={item.id}
-                href={item.href}
-                aria-label={item.label}
-                aria-current={
-                  isActive ? "page" : undefined
-                }
-                className={[
-                  styles.sectorLink,
-                  isActive ? styles.active : "",
-                ].join(" ")}
-                data-section={item.id}
-              >
-                {/* Interactive sector */}
+            const sectorClassName = [
+              styles.sectorLink,
+              isActive ? styles.active : "",
+            ].join(" ");
 
+            /**
+             * Shared visual content.
+             *
+             * Both the interactive sector and its
+             * decorative duplicate use identical
+             * SVG geometry and styling.
+             */
+            const sectorContent = (
+              <>
                 <path
                   d={path}
                   className={styles.sector}
                 />
-
-                {/* Upright icon and label */}
 
                 <g
                   transform={`
@@ -227,6 +306,52 @@ export function SemiWheel({
                     )}
                   </text>
                 </g>
+              </>
+            );
+
+            /**
+             * Secondary instances are purely decorative.
+             *
+             * They cannot receive keyboard focus
+             * or trigger navigation.
+             */
+            if (!isPrimaryInstance) {
+              return (
+                <g
+                  key={`${item.id}-duplicate`}
+                  className={[
+                    sectorClassName,
+                    styles.decorativeSector,
+                  ].join(" ")}
+                  aria-hidden="true"
+                  data-section={item.id}
+                  data-sector-instance="decorative"
+                >
+                  {sectorContent}
+                </g>
+              );
+            }
+
+            /**
+             * Every navigation item has exactly
+             * one interactive link.
+             *
+             * Its React key remains stable
+             * throughout wheel rotation.
+             */
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                aria-label={item.label}
+                aria-current={
+                  isActive ? "page" : undefined
+                }
+                className={sectorClassName}
+                data-section={item.id}
+                data-sector-instance="interactive"
+              >
+                {sectorContent}
               </Link>
             );
           })}

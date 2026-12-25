@@ -199,3 +199,36 @@
     transition: none;
   }
 }
+
+/* Pointer gesture interaction */
+
+.wheel,
+.svg {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.sector {
+  -webkit-user-drag: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sector {
+    cursor: grab;
+  }
+
+  .svg[data-gesture-phase="dragging"],
+  .svg[data-gesture-phase="dragging"] .sector {
+    cursor: grabbing;
+  }
+}
+
+/* Decorative sector instances */
+
+.decorativeSector,
+.decorativeSector .sector,
+.decorativeSector .sectorContent {
+  pointer-events: none;
+}
