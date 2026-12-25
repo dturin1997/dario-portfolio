@@ -183,9 +183,12 @@ const suppressClickRef = useRef(false);
           event.pointerId,
         );
       } catch {
-        resetGesture();
-
-        return;
+        // Touch retains implicit capture on the original path in browsers
+        // that reject transferring capture to the SVG. Moves still bubble.
+        if (gesture.pointerType !== "touch") {
+          resetGesture();
+          return;
+        }
       }
 
       gesture = {
@@ -347,6 +350,9 @@ function handlePointerCancel(
   function handleLostPointerCapture(
     event: PointerEvent<SVGSVGElement>,
   ) {
+    // Ignore capture loss bubbling from a sector during transfer.
+    if (event.target !== event.currentTarget) return;
+
     const gesture = gestureRef.current;
 
     if (
