@@ -45,18 +45,38 @@ for (const [width, height] of [[390, 844], [844, 390]]) {
   });
 }
 
-test("cancelled movement returns to the same page", async ({ page }) => {
+test("cancelled movement returns to the same page", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const tape = page.getByRole("navigation", { name: "Primary navigation" });
   const current = tape.locator('a[aria-current="page"]');
-  const before = (await current.boundingBox())!;
-  for (const [type, clientX] of [
-    ["pointerdown", 170], ["pointermove", 100], ["pointercancel", 100],
-  ] as const) {
-    await tape.dispatchEvent(type, { pointerId: 8, pointerType: "touch", isPrimary: true, clientX, button: 0 });
-    if (type === "pointermove") expect((await current.boundingBox())!.x).toBeLessThan(before.x);
+  // The server-rendered links are visible before React attaches handlers.
+  // Confirm keyboard interaction before dispatching a synthetic gesture.
+  await expect(async () => {
+    await tape.getByRole("link").first().press("ArrowRight");
+    await expect(current).toBeFocused({ timeout: 500 });
+  }).toPass({ timeout: 5000 });
+
+  const before = (await current.boundingBox())!.x;
+  const session = browserName === "chromium"
+    ? await page.context().newCDPSession(page)
+    : null;
+  async function touch(type: "touchStart" | "touchMove" | "touchCancel", x: number) {
+    if (session) {
+      await session.send("Input.dispatchTouchEvent", {
+        type, touchPoints: type === "touchCancel" ? [] : [{ x, y: 805 }],
+      });
+    } else {
+      const event = { touchStart: "pointerdown", touchMove: "pointermove", touchCancel: "pointercancel" };
+      await current.dispatchEvent(event[type], {
+        pointerId: 8, pointerType: "touch", isPrimary: true, clientX: x, clientY: 805, button: 0,
+      });
+    }
   }
-  expect((await current.boundingBox())!.x).toBeCloseTo(before.x);
+  await touch("touchStart", 170);
+  for (let x = 160; x >= 100; x -= 10) await touch("touchMove", x);
+  await expect.poll(async () => (await current.boundingBox())!.x).toBeLessThan(before - 50);
+  await touch("touchCancel", 100);
+  await expect.poll(async () => (await current.boundingBox())!.x).toBeCloseTo(before);
   await expect(page).toHaveURL("/");
 });
