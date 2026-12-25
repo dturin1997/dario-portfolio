@@ -1,0 +1,52 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { projects } from "../catalog";
+
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ slug }));
+}
+
+async function getProject(params: Promise<{ slug: string }>) {
+  const { slug } = await params;
+  return projects.find(item => item.slug === slug) ?? notFound();
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const project = await getProject(params);
+  return { title: project.title, description: project.overview };
+}
+
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  const project = await getProject(params);
+  return (
+    <article className="mx-auto max-w-3xl space-y-8">
+      <Link href="/projects" className="underline">All projects</Link>
+      <SectionHeading
+        eyebrow={`${project.category} · ${project.status}`}
+        title={project.title}
+        description={project.overview}
+      />
+      <div className="flex flex-wrap gap-6">
+        {project.repository && <a className="underline" href={project.repository}>View source on GitHub</a>}
+        {project.demo && <a className="underline" href={project.demo}>Live demo</a>}
+      </div>
+      {project.sections.map(({ title, description, diagram, example }) => (
+        <section key={title} className="space-y-3">
+          <h2 className="text-3xl">{title}</h2>
+          <p className="leading-relaxed text-muted">{description}</p>
+          {diagram && <Image {...diagram} alt={diagram.alt} className="h-auto max-w-full" />}
+          {example && (
+            <figure>
+              <figcaption className="mb-2">{example.language}</figcaption>
+              <pre tabIndex={0} className="overflow-auto rounded-xl bg-surface p-4">
+                <code>{example.code}</code>
+              </pre>
+            </figure>
+          )}
+        </section>
+      ))}
+    </article>
+  );
+}

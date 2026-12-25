@@ -7,7 +7,6 @@ export function Branding() {
   return (
     <Link
       href="/"
-      aria-label={`${siteConfig.name} — Home`}
       className="
         group
         inline-flex
