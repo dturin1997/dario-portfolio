@@ -1,0 +1,57 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { GlassCard } from "@/components/ui/GlassCard";
+import { categories, type Project } from "./catalog";
+
+type Summary = Omit<Project, "sections">;
+
+function ProjectCard({ project }: { project: Summary }) {
+  return (
+    <GlassCard>
+      <article className="space-y-4">
+        <p className="text-sm text-muted">{project.category} · {project.status}</p>
+        <h2 className="text-3xl">
+          <Link className="underline decoration-accent underline-offset-4" href={`/projects/${project.slug}`}>
+            {project.title}
+          </Link>
+        </h2>
+        <p className="text-muted">{project.overview}</p>
+        <ul className="flex flex-wrap gap-2" aria-label="Technologies">
+          {project.technologies.map(tech => (
+            <li className="rounded-full border border-border px-3 py-1 text-sm" key={tech}>{tech}</li>
+          ))}
+        </ul>
+      </article>
+    </GlassCard>
+  );
+}
+
+export function ProjectList({ items }: { items: Summary[] }) {
+  const [filter, setFilter] = useState("All");
+  const matches = items.filter(item => filter === "All" || item.category === filter);
+  return (
+    <div className="space-y-5">
+      <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
+        {["All", ...categories].map(category => (
+          <button
+            key={category}
+            type="button"
+            aria-pressed={filter === category}
+            className="min-h-11 cursor-pointer rounded-full border border-border px-4 hover:border-accent-hover aria-pressed:bg-accent-active"
+            onClick={() => setFilter(category)}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+      <p role="status" className="text-sm text-muted">
+        {matches.length ? `${matches.length} project${matches.length === 1 ? "" : "s"}` : "No projects published in this category yet."}
+      </p>
+      <div className="grid gap-5 xl:grid-cols-2">
+        {matches.map(project => <ProjectCard key={project.slug} project={project} />)}
+      </div>
+    </div>
+  );
+}

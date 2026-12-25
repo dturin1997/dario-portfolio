@@ -1,0 +1,37 @@
+name: Portfolio CI
+
+on:
+  push:
+    branches: [main, "feature/**", "chore/**", "fix/**", "codex/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: bash scripts/codex-setup.sh
+      - name: Lint
+        run: npm run lint
+      - name: Generate Next.js types
+        run: npx --no-install next typegen
+      - name: Type check
+        run: npx --no-install tsc --noEmit
+      - name: Unit tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+      - name: Install browser engines
+        run: npx playwright install --with-deps chromium webkit
+      - name: Browser and accessibility tests
+        run: npm run e2e

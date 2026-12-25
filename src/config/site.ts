@@ -7,6 +7,9 @@ export const siteConfig = {
     "Professional portfolio of Dario Turin, focused on software development, databases, and reliable technical solutions.",
 
   url: "https://djturin.dev",
+  resumePdf: "/Dario-Turin-Resume.pdf",
+  email: "dj.turin@hotmail.com",
+  phone: "+19188550180",
 
   location: "Tulsa, Oklahoma, United States",
 

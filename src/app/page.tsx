@@ -3,33 +3,34 @@ import {
   CodeXml,
   Database,
   Layers3,
-  Terminal,
 } from "lucide-react";
 
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 
 import { GlassCard } from "@/components/ui/GlassCard";
 
 import { SectionHeading } from
   "@/components/ui/SectionHeading";
 
-import { ArchitecturalIllustration } from
-  "@/components/illustrations/ArchitecturalIllustration";
+import Image from "next/image";
+import portrait from "./dario-turin.webp";
 
 const developmentAreas = [
   {
-    title: "Database Development",
-    description: "Relational databases, SQL and PL/SQL.",
+    title: "Databases",
+    description: "Microsoft SQL Server for internal applications and MongoDB for web projects.",
     icon: Database,
   },
   {
-    title: "Software Development",
-    description: "Reliable and maintainable applications.",
+    title: "Frontend development",
+    description: "Responsive layouts, form validation and API integration with JavaScript and TypeScript.",
     icon: CodeXml,
   },
   {
-    title: "Application Architecture",
-    description: "Structured and reusable software solutions.",
+    title: "Backend development",
+    description: "REST APIs with C# and ASP.NET Core, plus Node.js and Express.js.",
     icon: Layers3,
   },
 ];
@@ -40,78 +41,72 @@ export default function HomePage() {
       <section
         aria-label="Introduction"
         className="
-          grid
-          items-center
-          gap-8
-          xl:grid-cols-[1.2fr_0.8fr]
-          xl:gap-10
+          grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3
+          sm:gap-x-8 lg:grid-cols-[minmax(0,1fr)_32%] lg:gap-x-10
         "
       >
-        <div>
+        <div className="lg:self-end">
           <SectionHeading
-            eyebrow="Professional Portfolio"
-            title="Building reliable digital solutions."
-            description="
-              Software and database development,
-              with a focus on structured applications,
-              maintainable code and continuous learning.
-            "
+            eyebrow="About Me"
+            title={siteConfig.name}
+            description={siteConfig.title}
           />
-
-          <Link
-            href="/projects"
-            className="
-              mt-8
-              inline-flex
-              min-h-12
-              items-center
-              gap-3
-              rounded-lg
-              border
-              border-accent
-              bg-accent-active
-              px-6
-              py-3
-              font-medium
-              transition-colors
-              hover:bg-surface
-            "
-          >
-            Explore Projects
-
-            <ArrowRight
-              aria-hidden="true"
-              className="size-5"
-            />
-          </Link>
         </div>
 
-        <GlassCard className="mx-auto w-full max-w-md">
-          <ArchitecturalIllustration />
+        <div className="w-[26vw] max-w-44 justify-self-center rounded-full border border-accent-secondary/60 bg-surface/60 p-1.5 shadow-xl lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-80 lg:p-3">
+          <Image
+            src={portrait}
+            alt="Portrait of Dario Turin"
+            sizes="(min-width: 1440px) 320px, (min-width: 1024px) 23vw, (min-width: 680px) 176px, 26vw"
+            loading="eager"
+            className="h-auto w-full rounded-full"
+          />
+        </div>
 
-          <div
-            className="
-              mt-4
-              flex
-              items-center
-              gap-3
-              border-t
-              border-border
-              pt-4
-              text-xs
-              text-muted
-            "
-          >
-            <Terminal
-              aria-hidden="true"
-              className="size-4 shrink-0 text-accent-secondary"
-            />
+        <div className="col-span-2 lg:col-span-1 lg:self-start">
+          <p className="mt-5 max-w-prose leading-relaxed text-muted">
+            I’m a software developer based in Tulsa, Oklahoma. I studied software
+            design and development at Tecsup in Lima, Peru. At Shift Outsourcing,
+            I worked with designers to build responsive pages for Conexo.
+          </p>
+          <p className="mt-4 max-w-prose leading-relaxed text-muted">
+            At TIVIT, I built API endpoints for Volumetry, connected them to
+            the interface and deployed updates through IIS. I’m looking for
+            a junior software or full-stack role.
+          </p>
 
-            <span className="font-mono">
-              SOFTWARE / DATABASE / DESIGN
-            </span>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <Link
+              href="/resume"
+              className="
+                inline-flex
+                min-h-12
+                items-center
+                gap-3
+                rounded-lg
+                border
+                border-accent
+                bg-accent-active
+                px-6
+                py-3
+                font-medium
+                transition-colors
+                hover:bg-surface
+              "
+            >
+              View resume
+
+              <ArrowRight
+                aria-hidden="true"
+                className="size-5"
+              />
+            </Link>
+            <Link href="/projects" className="py-3 underline underline-offset-4">
+              Explore projects
+            </Link>
+            <SocialLinks />
           </div>
-        </GlassCard>
+        </div>
       </section>
 
       <section

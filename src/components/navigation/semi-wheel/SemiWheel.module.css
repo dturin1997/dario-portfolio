@@ -1,0 +1,247 @@
+.wheel {
+  position: relative;
+
+  width: 100%;
+
+  flex-shrink: 0;
+
+  user-select: none;
+}
+
+.desktop {
+  max-width: 260px;
+}
+
+.mobile {
+  max-width: 420px;
+
+  margin-inline: auto;
+}
+
+.svg {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+/* Background glass */
+
+.glassBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  /* Match the 85–250 annulus in the 260-unit half-viewBox. */
+  --origin: left center;
+  mask-image: radial-gradient(circle farthest-side at var(--origin),
+    transparent 32.69%, black 32.69% 96.15%, transparent 96.15%);
+
+  background: color-mix(
+    in srgb,
+    var(--surface) 15%,
+    transparent
+  );
+
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+.mobile .glassBackdrop {
+  --origin: center bottom;
+}
+
+/* Continuous wheel surface */
+
+.wheelSurface {
+  fill: color-mix(
+    in srgb,
+    var(--surface) 20%,
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* Navigation links */
+
+.sectorLink {
+  color: var(--foreground-muted);
+
+  cursor: pointer;
+
+  pointer-events: none;
+
+  outline: none;
+}
+
+/* Interactive sectors */
+
+.sector {
+  fill: color-mix(
+    in srgb,
+    var(--surface) 45%,
+    transparent
+  );
+
+  stroke: var(--glass-border);
+  stroke-width: 1;
+
+  pointer-events: visiblePainted;
+
+  transition:
+    fill var(--duration-normal) var(--ease-standard),
+    stroke var(--duration-normal) var(--ease-standard);
+}
+
+/* Icons and labels */
+
+.sectorContent {
+  pointer-events: none;
+
+  transition:
+    color var(--duration-normal) var(--ease-standard);
+}
+
+.label {
+  fill: currentColor;
+
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-weight: 500;
+}
+
+/* Hover feedback */
+
+@media (hover: hover) {
+  .sectorLink:hover {
+    color: var(--foreground);
+  }
+
+  .sectorLink:hover .sector {
+    fill: color-mix(
+      in srgb,
+      var(--accent) 35%,
+      transparent
+    );
+
+    stroke: var(--accent-hover);
+  }
+}
+
+/* Active section */
+
+.active {
+  color: var(--foreground);
+}
+
+.active .sector {
+  fill: color-mix(
+    in srgb,
+    var(--accent-active) 85%,
+    transparent
+  );
+
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+/* Keyboard focus */
+
+.sectorLink:focus,
+.sectorLink:focus-visible {
+  outline: none;
+}
+
+.sectorLink:focus-visible {
+  color: var(--foreground);
+}
+
+.sectorLink:focus-visible .sector {
+  stroke: var(--focus);
+  stroke-width: 3;
+
+  filter: drop-shadow(
+    0 0 5px var(--focus)
+  );
+}
+
+/* Wheel boundaries */
+
+.outline {
+  fill: none;
+
+  stroke: var(--glass-border);
+  stroke-width: 1.5;
+
+  pointer-events: none;
+}
+
+/* Central hub */
+
+.hub {
+  fill: color-mix(
+    in srgb,
+    var(--background-secondary) 85%,
+    transparent
+  );
+
+  stroke: var(--glass-border);
+  stroke-width: 1.5;
+
+  pointer-events: none;
+}
+
+.hubIcon {
+  color: var(--accent-hover);
+
+  pointer-events: none;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .sector,
+  .sectorContent {
+    transition: none;
+  }
+}
+
+/* Pointer gesture interaction */
+
+.wheel,
+.svg {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.sectorLink,
+.sector {
+  touch-action: none;
+  -webkit-user-drag: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sector {
+    cursor: grab;
+  }
+
+  .svg[data-gesture-phase="dragging"],
+  .svg[data-gesture-phase="dragging"] .sector {
+    cursor: grabbing;
+  }
+}
+
+/* Decorative sector instances */
+
+.decorativeSector,
+.decorativeSector .sector,
+.decorativeSector .sectorContent {
+  pointer-events: none;
+}
