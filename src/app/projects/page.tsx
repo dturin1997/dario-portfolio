@@ -1,27 +1,16 @@
-import type { Metadata } from "next";
+import { projects } from "./catalog";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ProjectList } from "./ProjectList";
 
-import { SectionPlaceholder } from
-  "@/components/ui/SectionPlaceholder";
-
-export const metadata: Metadata = {
-  title: "Projects",
-  description:
-    "Software and database development projects by Dario Turin.",
-};
+export const metadata = { title: "Projects" };
 
 export default function ProjectsPage() {
   return (
-    <SectionPlaceholder
-      title="Projects"
-      description="
-        A collection of software development
-        projects and database case studies.
-      "
-      message="
-        Project demonstrations, technical
-        implementations and case studies
-        will be published here.
-      "
-    />
+    <section className="space-y-8">
+      <SectionHeading eyebrow="Selected work" title="Projects" />
+      <ProjectList items={projects.map(({ slug, title, category, status, overview, technologies }) => (
+        { slug, title, category, status, overview, technologies }
+      ))} />
+    </section>
   );
 }
