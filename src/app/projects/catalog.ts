@@ -48,23 +48,25 @@ export const instaverse = {
   ],
 } satisfies Project;
 
+export const bestOnlineShop = {
+  slug: "best-online-shop",
+  title: "Best Online Shop",
+  category: "Full stack",
+  status: "Demo available",
+  technologies: ["MongoDB", "Express.js", "React", "Node.js"],
+  overview: "A full-stack e-commerce application built with the MERN stack.",
+  demo: "https://mern.djturin.dev/",
+  sections: [
+    {
+      title: "Architecture",
+      description: "React renders the storefront. Express.js handles requests on a Node.js server, and MongoDB stores the shop’s data as documents.",
+    },
+  ],
+} satisfies Project;
+
 export const projects: Project[] = [
   instaverse,
-  {
-    slug: "best-online-shop",
-    title: "Best Online Shop",
-    category: "Full stack",
-    status: "Demo available",
-    technologies: ["MongoDB", "Express.js", "React", "Node.js"],
-    overview: "A full-stack e-commerce application built with the MERN stack.",
-    demo: "https://mern.djturin.dev/",
-    sections: [
-      {
-        title: "Architecture",
-        description: "React renders the storefront. Express.js handles requests on a Node.js server, and MongoDB stores the shop’s data as documents.",
-      },
-    ],
-  },
+  bestOnlineShop,
   {
     slug: "portfolio",
     title: "Developer portfolio",

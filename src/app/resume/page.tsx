@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { instaverse } from "../projects/catalog";
+import { bestOnlineShop, instaverse } from "../projects/catalog";
 import { ResumePdf } from "@/components/ui/ResumePdf";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -72,7 +72,12 @@ export default function ResumePage() {
           {" — "}A full-stack photo-sharing app built with React, TypeScript, Express and MongoDB.
           Users can publish, edit and like photo stories.
         </p>
-        <p><strong>Best Online Shop</strong> — An e-commerce application built with MongoDB, Express.js, React and Node.js.</p>
+        <p>
+          <Link className="font-semibold text-focus underline underline-offset-4" href={`/projects/${bestOnlineShop.slug}`}>
+            {bestOnlineShop.title}
+          </Link>
+          {" — "}A full-stack e-commerce application built with MongoDB, Express.js, React and Node.js.
+        </p>
       </section>
       <details className="border-t border-border pt-5">
         <summary className="cursor-pointer py-3 font-serif text-2xl">Additional experience</summary>

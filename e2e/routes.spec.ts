@@ -59,6 +59,13 @@ test("scroll targets clear the mobile ribbon", async ({ page }) => {
   }
 });
 
+test("Best Online Shop opens from the resume", async ({ page }) => {
+  await page.goto("/resume");
+  await page.getByRole("link", { name: "Best Online Shop", exact: true }).click();
+  await expect(page).toHaveURL("/projects/best-online-shop");
+  await expect(page.getByRole("link", { name: "View demo" })).toHaveAttribute("href", "https://mern.djturin.dev/");
+});
+
 test("Best Online Shop is filterable and links directly to the demo", async ({ page }) => {
   const demo = "https://mern.djturin.dev/";
   await page.setViewportSize({ width: 390, height: 844 });
