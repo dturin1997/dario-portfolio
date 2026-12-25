@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/architectural.css";
+@import "../styles/layout.css";
 
 @theme inline {
   --color-background: var(--background);
@@ -93,37 +95,6 @@ button:not(:disabled) {
   box-shadow: var(--shadow-surface);
 }
 
-/* Architectural background */
-
-.architectural-background {
-  background-image:
-    radial-gradient(
-      ellipse at 85% 10%,
-      rgb(166 77 100 / 10%),
-      transparent 45%
-    ),
-    radial-gradient(
-      ellipse at 15% 90%,
-      rgb(185 135 109 / 7%),
-      transparent 40%
-    ),
-    linear-gradient(
-      rgb(198 190 199 / 3%) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgb(198 190 199 / 3%) 1px,
-      transparent 1px
-    );
-
-  background-size:
-    auto,
-    auto,
-    64px 64px,
-    64px 64px;
-}
-
 /* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
@@ -144,11 +115,24 @@ button:not(:disabled) {
 
 html {
   scroll-padding-top: 1rem;
-  scroll-padding-bottom: 7rem;
+
+  scroll-padding-bottom:
+    calc(7rem + env(safe-area-inset-bottom));
 }
 
 @media (min-width: 1024px) {
   html {
     scroll-padding-bottom: 1rem;
+  }
+}
+
+@media
+  (orientation: landscape)
+  and (max-height: 500px)
+  and (max-width: 1023px) {
+
+  html {
+    scroll-padding-bottom:
+      calc(4.5rem + env(safe-area-inset-bottom));
   }
 }

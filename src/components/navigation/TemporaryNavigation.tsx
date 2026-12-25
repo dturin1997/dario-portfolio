@@ -29,6 +29,7 @@ export function TemporaryNavigation() {
     <nav
       aria-label="Primary navigation"
       className="
+        temporary-navigation
         glass-surface
         p-2
         lg:p-3
@@ -60,7 +61,9 @@ export function TemporaryNavigation() {
                   isActive ? "page" : undefined
                 }
                 className={`
+                  temporary-navigation-link
                   flex
+                  h-full
                   min-h-16
                   min-w-0
                   flex-col
@@ -106,7 +109,9 @@ export function TemporaryNavigation() {
                   strokeWidth={1.5}
                 />
 
-                <span>{item.label}</span>
+                <span className="temporary-navigation-label">
+                  {item.label}
+                </span>
               </Link>
             </li>
           );

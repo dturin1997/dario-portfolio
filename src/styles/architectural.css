@@ -1,0 +1,175 @@
+/* Architectural background
+   Architectural Minimalism — Dark Burgundy
+*/
+
+.architectural-background {
+  position: relative;
+  isolation: isolate;
+
+  background-color: var(--background);
+
+  background-image:
+    radial-gradient(
+      ellipse at 90% 5%,
+      rgb(166 77 100 / 12%),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 5% 85%,
+      rgb(185 135 109 / 7%),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      transparent 30%,
+      rgb(0 0 0 / 15%) 100%
+    ),
+    linear-gradient(
+      rgb(198 190 199 / 2.5%) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgb(198 190 199 / 2.5%) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    auto,
+    auto,
+    auto,
+    64px 64px,
+    64px 64px;
+}
+
+/* Decorative layer */
+
+.architecture-decoration {
+  position: fixed;
+  inset: 0;
+
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.architecture-decoration svg {
+  position: absolute;
+
+  display: block;
+
+  height: auto;
+}
+
+/* Architectural tower */
+
+.architecture-tower {
+  top: 8%;
+  right: -5rem;
+
+  width: clamp(18rem, 28vw, 34rem);
+
+  color: var(--accent-secondary);
+  opacity: 0.09;
+}
+
+/* Layered structure */
+
+.architecture-layers {
+  bottom: -5rem;
+  left: -7rem;
+
+  width: clamp(22rem, 38vw, 44rem);
+
+  color: var(--accent);
+  opacity: 0.08;
+}
+
+/* Technical construction diagram */
+
+.architecture-diagram {
+  top: 44%;
+  right: -7rem;
+
+  width: clamp(15rem, 22vw, 28rem);
+
+  color: var(--accent-secondary);
+  opacity: 0.05;
+}
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+  .architecture-tower {
+    right: -8rem;
+    opacity: 0.06;
+  }
+
+  .architecture-layers {
+    left: -10rem;
+    opacity: 0.05;
+  }
+
+  .architecture-diagram {
+    display: none;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 639px) {
+  .architectural-background {
+    background-size:
+      auto,
+      auto,
+      auto,
+      48px 48px,
+      48px 48px;
+  }
+
+  .architecture-tower {
+    top: 12%;
+    right: -10rem;
+
+    width: 20rem;
+
+    opacity: 0.045;
+  }
+
+  .architecture-layers {
+    bottom: 4rem;
+    left: -13rem;
+
+    width: 28rem;
+
+    opacity: 0.04;
+  }
+}
+
+/* Ultrawide displays */
+
+@media (min-width: 2560px) {
+  .architecture-tower {
+    right: 2vw;
+    width: 38rem;
+  }
+
+  .architecture-layers {
+    left: 0;
+    width: 48rem;
+  }
+
+  .architecture-diagram {
+    right: 1vw;
+  }
+}
+
+/* Compact landscape */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .architecture-decoration {
+    opacity: 0.6;
+  }
+}

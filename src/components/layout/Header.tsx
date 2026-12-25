@@ -5,6 +5,7 @@ export function Header() {
   return (
     <header
       className="
+        app-header
         flex
         flex-wrap
         items-center
@@ -12,8 +13,6 @@ export function Header() {
         gap-4
         border-b
         border-border
-        py-5
-        sm:py-7
       "
     >
       <Branding />

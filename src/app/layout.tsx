@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ArchitecturalBackground } from
+  "@/components/illustrations/ArchitecturalBackground";
 
 import {
   DM_Serif_Display,
@@ -56,6 +58,8 @@ export default function RootLayout({
       `}
     >
       <body className="architectural-background antialiased">
+        <ArchitecturalBackground />
+        
         <a
           href="#main-content"
           className="
