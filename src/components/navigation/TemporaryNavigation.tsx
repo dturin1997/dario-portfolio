@@ -3,24 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import {
-  UserRound,
-  FileText,
-  FolderKanban,
-  Mail,
-} from "lucide-react";
+import { navigationItems } from "@/config/navigation";
 
-import {
-  navigationItems,
-  type NavigationId,
-} from "@/config/navigation";
-
-const navigationIcons = {
-  about: UserRound,
-  resume: FileText,
-  projects: FolderKanban,
-  contact: Mail,
-} satisfies Record<NavigationId, typeof UserRound>;
+import { navigationIcons } from "./navigation-icons";
 
 export function TemporaryNavigation() {
   const pathname = usePathname();
@@ -111,7 +96,7 @@ export function TemporaryNavigation() {
 
                 <span className="temporary-navigation-label">
                   {item.label}
-                </span>
+                </span>             
               </Link>
             </li>
           );

@@ -9,6 +9,14 @@ export function degreesToRadians(
   return (degrees * Math.PI) / 180;
 }
 
+/**
+ * Stabilizes SVG coordinates across server and browser
+ * environments to prevent hydration mismatches.
+ */
+function normalizeCoordinate(value: number): number {
+  return Number(value.toFixed(4));
+}
+
 export function polarToCartesian(
   center: Point,
   radius: number,
@@ -17,8 +25,12 @@ export function polarToCartesian(
   const radians = degreesToRadians(angle);
 
   return {
-    x: center.x + radius * Math.cos(radians),
-    y: center.y + radius * Math.sin(radians),
+    x: normalizeCoordinate(
+      center.x + radius * Math.cos(radians),
+    ),
+    y: normalizeCoordinate(
+      center.y + radius * Math.sin(radians),
+    ),
   };
 }
 

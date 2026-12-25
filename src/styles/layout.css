@@ -172,7 +172,7 @@
 }
 
 /* =========================================
-   Semi-wheel navigation — Static prototype
+   Functional semi-wheel navigation
    ========================================= */
 
 .semi-wheel-desktop-preview,
@@ -180,42 +180,67 @@
   display: none;
 }
 
+.navigation-fallback {
+  display: block;
+}
+
 /* Mobile and tablet portrait */
 
 @media
-  (max-width: 1023px)
+  (min-width: 360px)
+  and (max-width: 1023px)
   and (orientation: portrait)
-  and (min-height: 600px) {
+  and (min-height: 700px) {
 
   .semi-wheel-mobile-preview {
     display: block;
 
-    width: min(100%, 280px);
+    width: min(100%, 420px);
 
     margin-inline: auto;
-    margin-bottom: 0.5rem;
+  }
+
+  .navigation-fallback {
+    display: none;
+  }
+
+  .app-navigation-region {
+    padding: 0 0.5rem
+      env(safe-area-inset-bottom);
+
+    background: transparent;
+
+    backdrop-filter: none;
+
+    pointer-events: none;
   }
 
   .app-footer-region {
     padding-bottom:
-      calc(17rem + env(safe-area-inset-bottom));
+      calc(14rem + env(safe-area-inset-bottom));
   }
 
   html {
     scroll-padding-bottom:
-      calc(17rem + env(safe-area-inset-bottom));
+      calc(14rem + env(safe-area-inset-bottom));
   }
 }
 
-/* Desktop */
+/* Desktop and desktop portrait */
 
 @media
   (min-width: 1024px)
-  and (min-height: 800px) {
+  and (min-height: 600px) {
 
   .semi-wheel-desktop-preview {
     display: block;
+  }
 
-    margin-bottom: 1.5rem;
+  .navigation-fallback {
+    display: none;
+  }
+
+  .app-navigation-region {
+    pointer-events: none;
   }
 }

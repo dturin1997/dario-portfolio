@@ -25,36 +25,26 @@ export function AppShell({
         {/* Shared navigation region */}
 
         <div className="app-navigation-region">
-
-          {/* Desktop semi-wheel prototype */}
-
-          <div className="semi-wheel-desktop-preview">
-            <SemiWheel orientation="desktop" />
-          </div>
-
-          {/* Mobile semi-wheel prototype */}
-
-          <div className="semi-wheel-mobile-preview">
-            <SemiWheel orientation="mobile" />
-          </div>
-
-          {/* Existing accessible navigation */}
-
           <Suspense
             fallback={
               <div
-                className="
-                  glass-surface
-                  min-h-20
-                  lg:min-h-72
-                "
+                className="glass-surface min-h-20"
                 aria-hidden="true"
               />
             }
           >
-            <TemporaryNavigation />
-          </Suspense>
+            <div className="semi-wheel-desktop-preview">
+              <SemiWheel orientation="desktop" />
+            </div>
 
+            <div className="semi-wheel-mobile-preview">
+              <SemiWheel orientation="mobile" />
+            </div>
+
+            <div className="navigation-fallback">
+              <TemporaryNavigation />
+            </div>
+          </Suspense>
         </div>
 
         {/* Route content */}
