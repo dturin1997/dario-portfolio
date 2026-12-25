@@ -65,3 +65,36 @@ test("mouse drag snaps on desktop", async ({ page }) => {
   await page.mouse.up();
   await expect(page).toHaveURL("/resume");
 });
+
+test("touch cancellation restores the route and permits another drag", async ({ page }) => {
+  await page.goto("/");
+  const wheel = page.locator("svg[data-rotation]:visible");
+  const sector = wheel.locator('a[href="/resume"] > path');
+  const box = (await wheel.boundingBox())!;
+  // Synthetic events exercise the fallback path on both engines. They do
+  // not create native pointer capture or emulate Safari's gesture handling.
+  async function touch(type: string, degrees: number) {
+    const angle = degrees * Math.PI / 180;
+    await sector.dispatchEvent(type, {
+      pointerId: 42,
+      pointerType: "touch",
+      isPrimary: true,
+      button: 0,
+      clientX: box.x + box.width * (0.5 + 0.33 * Math.cos(angle)),
+      clientY: box.y + box.height + box.width * 0.33 * Math.sin(angle),
+    });
+  }
+
+  await touch("pointerdown", -112.5);
+  await touch("pointermove", -150);
+  await expect(wheel).toHaveAttribute("data-gesture-phase", "dragging");
+  await touch("pointercancel", -150);
+  await expect(wheel).toHaveAttribute("data-gesture-phase", "idle");
+  await expect(wheel).toHaveAttribute("data-rotation", "0");
+  await expect(page).toHaveURL("/");
+
+  await touch("pointerdown", -112.5);
+  await touch("pointermove", -157.5);
+  await touch("pointerup", -157.5);
+  await expect(page).toHaveURL("/resume");
+});
