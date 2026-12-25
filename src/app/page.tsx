@@ -3,7 +3,6 @@ import {
   CodeXml,
   Database,
   Layers3,
-  Terminal,
 } from "lucide-react";
 
 import Link from "next/link";
@@ -15,8 +14,8 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionHeading } from
   "@/components/ui/SectionHeading";
 
-import { ArchitecturalIllustration } from
-  "@/components/illustrations/ArchitecturalIllustration";
+import Image from "next/image";
+import portrait from "./dario-turin.webp";
 
 const developmentAreas = [
   {
@@ -42,20 +41,29 @@ export default function HomePage() {
       <section
         aria-label="Introduction"
         className="
-          grid
-          items-center
-          gap-8
-          xl:grid-cols-[1.2fr_0.8fr]
-          xl:gap-10
+          grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3
+          sm:gap-x-8 lg:grid-cols-[minmax(0,1fr)_32%] lg:gap-x-10
         "
       >
-        <div>
+        <div className="lg:self-end">
           <SectionHeading
             eyebrow="About Me"
             title={siteConfig.name}
             description={siteConfig.title}
           />
+        </div>
 
+        <div className="w-[26vw] max-w-44 justify-self-center rounded-full border border-accent-secondary/60 bg-surface/60 p-1.5 shadow-xl lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-80 lg:p-3">
+          <Image
+            src={portrait}
+            alt="Portrait of Dario Turin"
+            sizes="(min-width: 1440px) 320px, (min-width: 1024px) 23vw, (min-width: 680px) 176px, 26vw"
+            loading="eager"
+            className="h-auto w-full rounded-full"
+          />
+        </div>
+
+        <div className="col-span-2 lg:col-span-1 lg:self-start">
           <p className="mt-5 max-w-prose leading-relaxed text-muted">
             I’m a software developer based in Tulsa, Oklahoma. I studied software
             design and development at Tecsup in Lima, Peru. At Shift Outsourcing,
@@ -99,33 +107,6 @@ export default function HomePage() {
             <SocialLinks />
           </div>
         </div>
-
-        <GlassCard className="mx-auto w-full max-w-md">
-          <ArchitecturalIllustration />
-
-          <div
-            className="
-              mt-4
-              flex
-              items-center
-              gap-3
-              border-t
-              border-border
-              pt-4
-              text-xs
-              text-muted
-            "
-          >
-            <Terminal
-              aria-hidden="true"
-              className="size-4 shrink-0 text-accent-secondary"
-            />
-
-            <span className="font-mono">
-              SOFTWARE / DATABASE / DESIGN
-            </span>
-          </div>
-        </GlassCard>
       </section>
 
       <section

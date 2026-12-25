@@ -24,3 +24,17 @@ test("mobile contact links use the approved addresses", async ({ page }) => {
   await expect(page.getByRole("link", { name: /Phone/ })).toHaveAttribute("href", "tel:+19188550180");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
+
+test("the portrait loads beside the introduction on phones and desktops", async ({ page }) => {
+  await page.goto("/");
+  const photo = page.getByRole("img", { name: "Portrait of Dario Turin" });
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await photo.evaluate(image => (image as HTMLImageElement).decode());
+    const box = (await photo.boundingBox())!;
+    expect(box.width).toBeGreaterThan(60);
+    expect(box.height).toBeCloseTo(box.width, 0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    expect(box.y + box.height).toBeLessThan(800);
+  }
+});
