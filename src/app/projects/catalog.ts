@@ -39,24 +39,24 @@ export const projects: Project[] = [
     category: "Frontend",
     status: "In progress",
     technologies: ["Next.js", "TypeScript", "React", "SVG"],
-    overview: "A responsive portfolio with a rotating navigation wheel and a compact alternative for shorter screens.",
+    overview: "A responsive portfolio with a rotating wheel on desktop and a full-width bottom navigation ribbon on mobile. Swipe either way to loop through all four sections.",
     repository: "https://github.com/dturin1997/dario-portfolio",
     sections: [
       {
-        title: "Navigation problem",
-        description: "A semicircle has two endpoints. Dragging past either one should reveal the next page without reversing direction or duplicating keyboard stops.",
+        title: "Responsive navigation",
+        description: "The desktop wheel sits on the left. On phones, the navigation ribbon stays at the bottom in both portrait and landscape. Swipe past Contact Info to reach About Me, or swipe back to go the other way.",
       },
       {
         title: "Architecture",
-        description: "The shared App Router layout keeps navigation mounted. Four 45° sectors repeat every 180°. The URL determines the active section, so Back and Forward also restore the wheel position.",
+        description: "The shared Next.js layout keeps navigation in place as you change pages. Both the desktop wheel and the mobile ribbon use the URL to highlight the current section, including when you go Back or Forward.",
       },
       {
         title: "Gesture handling",
-        description: "Pointer positions are converted into SVG coordinates. After the drag threshold, the wheel accumulates angular changes and snaps to the nearest sector on release. A tap still follows the link.",
+        description: "The desktop wheel tracks the angle of a drag across four 45° sectors. The mobile ribbon tracks horizontal distance. Release to snap to the nearest section, or select a link directly.",
       },
       {
         title: "Verification",
-        description: "Chromium tests passed for bidirectional touch dragging, desktop mouse dragging, keyboard activation and browser history. Physical iPhone testing remains open.",
+        description: "Chromium and WebKit tests covered desktop wheel navigation, mobile ribbon looping, keyboard activation and browser history. Physical iPhone testing is still pending.",
       },
     ],
   },

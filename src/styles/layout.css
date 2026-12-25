@@ -138,7 +138,7 @@ html {
   }
 }
 
-/* Mobile tape, desktop wheel and short desktop fallback */
+/* Mobile ribbon, desktop wheel and short desktop fallback */
 .semi-wheel-desktop-preview,
 .navigation-fallback {
   display: none;

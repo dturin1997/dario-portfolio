@@ -1,4 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dario Turin’s portfolio
+
+This Next.js portfolio uses a rotating navigation wheel on the left of the desktop layout. Short desktop windows use compact links. On mobile, a full-width ribbon stays at the bottom in portrait and landscape. Swipe left or right to loop through all four sections, or tap a destination directly.
 
 ## Getting Started
 
