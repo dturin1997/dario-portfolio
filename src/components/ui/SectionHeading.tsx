@@ -34,7 +34,12 @@ export function SectionHeading({
         </p>
       )}
 
-      <h1 className="text-5xl sm:text-6xl lg:text-7xl">
+      <h1
+        className="
+        text-[clamp(2.25rem,4.5vw,4.5rem)]
+        leading-[1.12]
+        wrap-break-word"
+      >
         {title}
       </h1>
 

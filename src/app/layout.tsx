@@ -6,6 +6,9 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 
+import { AppShell } from "@/components/layout/AppShell";
+import { siteConfig } from "@/config/site";
+
 import "./globals.css";
 
 const inter = Inter({
@@ -29,14 +32,13 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Dario Turin | Software & Database Developer",
-    template: "%s | Dario Turin",
+    default: `${siteConfig.name} | ${siteConfig.title}`,
+    template: `%s | ${siteConfig.name}`,
   },
 
-  description:
-    "Professional portfolio of Dario Turin, focused on software development, databases, and reliable technical solutions.",
+  description: siteConfig.description,
 
-  applicationName: "Dario Turin Portfolio",
+  applicationName: `${siteConfig.name} Portfolio`,
 };
 
 export default function RootLayout({
@@ -71,7 +73,9 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        {children}
+        <AppShell>
+          {children}
+        </AppShell>
       </body>
     </html>
   );

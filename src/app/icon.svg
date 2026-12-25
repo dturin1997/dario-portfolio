@@ -1,0 +1,34 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+>
+  <rect
+    width="64"
+    height="64"
+    rx="14"
+    fill="#151318"
+  />
+
+  <rect
+    x="2"
+    y="2"
+    width="60"
+    height="60"
+    rx="12"
+    fill="none"
+    stroke="#403741"
+    stroke-width="1.5"
+  />
+
+  <g
+    fill="none"
+    stroke="#BC637A"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M23 21L12 32L23 43"/>
+    <path d="M41 21L52 32L41 43"/>
+    <path d="M36 15L28 49"/>
+  </g>
+</svg>

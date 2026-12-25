@@ -139,3 +139,16 @@ button:not(:disabled) {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Responsive navigation accommodations */
+
+html {
+  scroll-padding-top: 1rem;
+  scroll-padding-bottom: 7rem;
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-bottom: 1rem;
+  }
+}
