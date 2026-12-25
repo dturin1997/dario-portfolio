@@ -1,0 +1,26 @@
+import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+
+test("read the resume and download the original PDF", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "View resume" }).click();
+  await expect(page).toHaveURL("/resume");
+  await expect(page.getByText("TIVIT", { exact: true })).toBeVisible();
+  await page.getByText("Additional experience").click();
+  await expect(page.getByText(/Kelvion/)).toBeVisible();
+  const path = "/Dario-Turin-Resume.pdf";
+  await expect(page.getByRole("link", { name: "View PDF" })).toHaveAttribute("href", path);
+  const download = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Download PDF" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe(path.slice(1));
+  expect((await readFile(await file.path())).equals(await readFile("public" + path))).toBe(true);
+});
+
+test("mobile contact links use the approved addresses", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/contact");
+  await expect(page.getByRole("link", { name: /Email/ })).toHaveAttribute("href", "mailto:dj.turin@hotmail.com");
+  await expect(page.getByRole("link", { name: /Phone/ })).toHaveAttribute("href", "tel:+19188550180");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});

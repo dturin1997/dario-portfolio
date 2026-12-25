@@ -20,18 +20,18 @@ import { ArchitecturalIllustration } from
 
 const developmentAreas = [
   {
-    title: "Database Development",
-    description: "Relational databases, SQL and PL/SQL.",
+    title: "Databases",
+    description: "Microsoft SQL Server for internal applications and MongoDB for web projects.",
     icon: Database,
   },
   {
-    title: "Software Development",
-    description: "Reliable and maintainable applications.",
+    title: "Frontend development",
+    description: "Responsive layouts, form validation and API integration with JavaScript and TypeScript.",
     icon: CodeXml,
   },
   {
-    title: "Application Architecture",
-    description: "Structured and reusable software solutions.",
+    title: "Backend development",
+    description: "REST APIs with C# and ASP.NET Core, plus Node.js and Express.js.",
     icon: Layers3,
   },
 ];
@@ -57,14 +57,19 @@ export default function HomePage() {
           />
 
           <p className="mt-5 max-w-prose leading-relaxed text-muted">
-            Based in {siteConfig.location}, I focus on maintainable software
-            and relational databases. I use SQL and PL/SQL and design
-            applications around reusable components.
+            I’m a software developer based in Tulsa, Oklahoma. I studied software
+            design and development at Tecsup in Lima, Peru. At Shift Outsourcing,
+            I worked with designers to build responsive pages for Conexo.
+          </p>
+          <p className="mt-4 max-w-prose leading-relaxed text-muted">
+            At TIVIT, I built API endpoints for Volumetry, connected them to
+            the interface and deployed updates through IIS. I’m looking for
+            a junior software or full-stack role.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <Link
-              href="/projects"
+              href="/resume"
               className="
                 inline-flex
                 min-h-12
@@ -81,12 +86,15 @@ export default function HomePage() {
                 hover:bg-surface
               "
             >
-              Explore Projects
+              View resume
 
               <ArrowRight
                 aria-hidden="true"
                 className="size-5"
               />
+            </Link>
+            <Link href="/projects" className="py-3 underline underline-offset-4">
+              Explore projects
             </Link>
             <SocialLinks />
           </div>
