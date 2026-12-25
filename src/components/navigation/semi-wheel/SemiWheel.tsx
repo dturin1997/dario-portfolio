@@ -21,6 +21,10 @@ import {
   polarToCartesian,
 } from "./semi-wheel.geometry";
 
+import {
+  getVisibleSectorPositions,
+} from "./semi-wheel.rotation";
+
 import styles from "./SemiWheel.module.css";
 
 interface SemiWheelProps {
@@ -49,6 +53,38 @@ export function SemiWheel({
     hubIconSize,
   } = WHEEL_CONFIG;
 
+  /**
+   * Determine the active navigation section
+   * from the current application route.
+   */
+  const activeIndex = navigationItems.findIndex(
+    (item) =>
+      item.href === "/"
+        ? pathname === "/"
+        : pathname === item.href ||
+          pathname.startsWith(`${item.href}/`),
+  );
+
+  /**
+   * Derive the wheel rotation from the active section.
+   *
+   * Unknown routes retain the initial wheel position.
+   */
+  const rotation =
+    activeIndex >= 0
+      ? -activeIndex * sectionAngle
+      : 0;
+
+  /**
+   * Calculate the currently visible sector positions.
+   */
+  const visibleSectors = getVisibleSectorPositions(
+    rotation,
+    layout.startAngle,
+    visibleAngle,
+    navigationItems.length,
+  );
+
   const outlinePath = createAnnularSector(
     layout.center,
     innerRadius,
@@ -67,6 +103,7 @@ export function SemiWheel({
         viewBox={layout.viewBox}
         xmlns="http://www.w3.org/2000/svg"
         aria-label="Semi-wheel navigation"
+        data-rotation={rotation}
       >
         {/* Glass clipping geometry */}
 
@@ -98,108 +135,102 @@ export function SemiWheel({
           aria-hidden="true"
         />
 
-        {/* Navigation sectors */}
+        {/* Circular navigation sectors */}
 
-        {navigationItems.map((item, index) => {
-          const startAngle =
-            layout.startAngle +
-            index * sectionAngle +
-            sectionGap / 2;
+        <g clipPath={`url(#${clipId})`}>
+          {visibleSectors.map((sector) => {
+            const item = navigationItems[sector.index];
 
-          const endAngle =
-            layout.startAngle +
-            (index + 1) * sectionAngle -
-            sectionGap / 2;
+            const startAngle =
+              sector.startAngle + sectionGap / 2;
 
-          const centerAngle =
-            layout.startAngle +
-            index * sectionAngle +
-            sectionAngle / 2;
+            const endAngle =
+              sector.endAngle - sectionGap / 2;
 
-          const path = createAnnularSector(
-            layout.center,
-            innerRadius,
-            outerRadius,
-            startAngle,
-            endAngle,
-          );
+            const path = createAnnularSector(
+              layout.center,
+              innerRadius,
+              outerRadius,
+              startAngle,
+              endAngle,
+            );
 
-          const labelPosition = polarToCartesian(
-            layout.center,
-            labelRadius,
-            centerAngle,
-          );
+            const labelPosition = polarToCartesian(
+              layout.center,
+              labelRadius,
+              sector.centerAngle,
+            );
 
-          const isActive =
-            item.href === "/"
-              ? pathname === "/"
-              : pathname === item.href ||
-                pathname.startsWith(`${item.href}/`);
+            const isActive =
+              sector.index === activeIndex;
 
-          const Icon = navigationIcons[item.id];
+            const Icon = navigationIcons[item.id];
 
-          const labelLines = item.label.split(" ");
+            const labelLines = item.label.split(" ");
 
-          return (
-            <Link
-              key={item.id}
-              href={item.href}
-              aria-label={item.label}
-              aria-current={
-                isActive ? "page" : undefined
-              }
-              className={[
-                styles.sectorLink,
-                isActive ? styles.active : "",
-              ].join(" ")}
-              data-section={item.id}
-            >
-              {/* Interactive sector */}
-
-              <path
-                d={path}
-                className={styles.sector}
-              />
-
-              {/* Upright icon and label */}
-
-              <g
-                transform={`
-                  translate(
-                    ${labelPosition.x}
-                    ${labelPosition.y}
-                  )
-                `}
-                className={styles.sectorContent}
-                aria-hidden="true"
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                aria-label={item.label}
+                aria-current={
+                  isActive ? "page" : undefined
+                }
+                className={[
+                  styles.sectorLink,
+                  isActive ? styles.active : "",
+                ].join(" ")}
+                data-section={item.id}
               >
-                <Icon
-                  x={-iconSize / 2}
-                  y={-32}
-                  width={iconSize}
-                  height={iconSize}
-                  strokeWidth={1.6}
+                {/* Interactive sector */}
+
+                <path
+                  d={path}
+                  className={styles.sector}
                 />
 
-                <text
-                  textAnchor="middle"
-                  fontSize={labelFontSize}
-                  className={styles.label}
+                {/* Upright icon and label */}
+
+                <g
+                  transform={`
+                    translate(
+                      ${labelPosition.x}
+                      ${labelPosition.y}
+                    )
+                  `}
+                  className={styles.sectorContent}
+                  aria-hidden="true"
                 >
-                  {labelLines.map((line, lineIndex) => (
-                    <tspan
-                      key={`${line}-${lineIndex}`}
-                      x={0}
-                      y={15 + lineIndex * 19}
-                    >
-                      {line}
-                    </tspan>
-                  ))}
-                </text>
-              </g>
-            </Link>
-          );
-        })}
+                  <Icon
+                    x={-iconSize / 2}
+                    y={-32}
+                    width={iconSize}
+                    height={iconSize}
+                    strokeWidth={1.6}
+                  />
+
+                  <text
+                    textAnchor="middle"
+                    fontSize={labelFontSize}
+                    className={styles.label}
+                  >
+                    {labelLines.map(
+                      (line, lineIndex) => (
+                        <tspan
+                          key={`${line}-${lineIndex}`}
+                          x={0}
+                          y={15 + lineIndex * 19}
+                        >
+                          {line}
+                        </tspan>
+                      ),
+                    )}
+                  </text>
+                </g>
+              </Link>
+            );
+          })}
+        </g>
 
         {/* Wheel boundaries */}
 

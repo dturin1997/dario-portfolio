@@ -56,6 +56,7 @@ export default function RootLayout({
         ${dmSerif.variable}
         ${jetbrainsMono.variable}
       `}
+      data-scroll-behavior="smooth"
     >
       <body className="architectural-background antialiased">
         <ArchitecturalBackground />
