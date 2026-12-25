@@ -149,6 +149,7 @@ export function SemiWheel({
       className={`${styles.wheel} ${styles[orientation]}`}
       aria-label="Primary navigation"
     >
+      <div className={styles.glassBackdrop} aria-hidden="true" />
       <svg
         className={styles.svg}
         viewBox={layout.viewBox}
@@ -166,20 +167,6 @@ export function SemiWheel({
             <path d={outlinePath} />
           </clipPath>
         </defs>
-
-        {/* Background blur */}
-
-        <foreignObject
-          x={0}
-          y={0}
-          width={orientation === "desktop" ? 260 : 520}
-          height={orientation === "desktop" ? 520 : 260}
-          clipPath={`url(#${clipId})`}
-          pointerEvents="none"
-          aria-hidden="true"
-        >
-          <div className={styles.glassBackdrop} />
-        </foreignObject>
 
         {/* Continuous wheel surface */}
 
@@ -343,6 +330,18 @@ export function SemiWheel({
               <Link
                 key={item.id}
                 href={item.href}
+                onKeyDown={(event) => {
+                  if (event.altKey || event.ctrlKey || event.metaKey) return;
+                  const forward = ["ArrowRight", "ArrowDown"].includes(event.key);
+                  if (!forward && !["ArrowLeft", "ArrowUp"].includes(event.key)) return;
+
+                  event.preventDefault();
+                  const count = navigationItems.length;
+                  const next = (sector.index + (forward ? 1 : -1) + count) % count;
+                  event.currentTarget.closest('svg')?.querySelector<SVGAElement>(
+                    `a[data-section="${navigationItems[next].id}"]`,
+                  )?.focus();
+                }}
                 aria-label={item.label}
                 aria-current={
                   isActive ? "page" : undefined

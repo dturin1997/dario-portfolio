@@ -12,3 +12,7 @@ Inspect SVG sizing, CSS transforms, filters, backdrop-filter and compositing. Pr
 
 ## Verification constraints
 Do not claim device bugs fixed solely from desktop or emulated tests. Record exact environment, commands, observed behavior and remaining checks. No new tests were run during migration documentation.
+
+### Desktop regression evidence
+
+System Chromium 156 at 390 × 844 passed bidirectional touch dragging with native CDP input, including a simulated rejected SVG capture transfer. A separate masked backdrop removed sharp page text showing through the wheel in Chromium screenshot comparisons. The original iPhone behavior was not reproduced. Keep both issues open pending physical Safari checks of drag, snap, tap and foreground sharpness.
