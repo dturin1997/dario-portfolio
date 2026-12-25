@@ -1,5 +1,6 @@
 "use client";
 
+import { siteConfig } from "@/config/site";
 import Script from "next/script";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
@@ -15,7 +16,17 @@ function widget() {
 
 const unavailable = "Verification unavailable. Reload the page or use a profile link.";
 
-export function ContactForm({ siteKey }: { siteKey: string }) {
+export function emailDraft(data: FormData) {
+  const subject = String(data.get("subject") ?? "").trim();
+  const name = String(data.get("name") ?? "").trim();
+  const message = String(data.get("message") ?? "").trim();
+  const email = String(data.get("email") ?? "").trim();
+  if (!subject || !name || !message || !email) return null;
+  const body = `${message}\n\n${name}\n${email}`.replace(/\r?\n/g, "\r\n");
+  return `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function ContactForm({ siteKey }: { siteKey?: string }) {
   const container = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -24,7 +35,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
 
   useEffect(() => {
     const api = widget();
-    if (!ready || !api || !container.current) return;
+    if (!siteKey || !ready || !api || !container.current) return;
     const id = api.render(container.current, {
       sitekey: siteKey,
       action: "contact",
@@ -44,6 +55,16 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
     if (pending) return;
     const form = event.currentTarget;
     const data = new FormData(form);
+    if (!siteKey) {
+      const draft = emailDraft(data);
+      if (!draft) {
+        setStatus("Enter your name, a subject and a message.");
+        return;
+      }
+      setStatus(`Send the draft in your email app. If it didn't open, copy your message and email ${siteConfig.email}.`);
+      window.location.href = draft;
+      return;
+    }
     if (!data.get("cf-turnstile-response")) {
       setStatus("Complete the verification before sending.");
       return;
@@ -74,12 +95,19 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
 
   return (
     <form method="post" onSubmit={submit} aria-label="Send a message" className="space-y-4">
-      <Script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-        onReady={() => setReady(true)}
-        onError={() => setStatus(unavailable)}
-      />
+      {siteKey && (
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+          onReady={() => setReady(true)}
+          onError={() => setStatus(unavailable)}
+        />
+      )}
       <h2 className="text-2xl">Send a message</h2>
+      {!siteKey && (
+        <p className="text-sm text-muted">
+          This form opens a draft in your email app. Review it there and press Send.
+        </p>
+      )}
       <fieldset disabled={pending} className="min-w-0 space-y-4">
         {["name", "email", "subject"].map(name => (
           <label key={name} className="block">
@@ -98,9 +126,9 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
             className="mt-2 block w-full rounded-lg border border-muted bg-background p-3" />
         </label>
       </fieldset>
-      <div ref={container} />
+      {siteKey && <div ref={container} />}
       <button type="submit" disabled={pending} className="min-h-12 rounded-lg bg-accent-active px-6">
-        Send message
+        {siteKey ? "Send message" : "Open email app"}
       </button>
       <p role="status">{status}</p>
     </form>

@@ -5,7 +5,7 @@ export function ResumePdf({ path }: { path?: string }) {
 
   return (
     <section aria-label="Resume PDF" className="flex flex-wrap items-center gap-4">
-      <a className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-accent-active px-5 font-medium hover:bg-surface" download href={path}>
+      <a className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-accent-active px-5 font-medium hover:bg-surface" download href={`${path}?download=1`}>
         <Download aria-hidden="true" size={18} />
         Download PDF
       </a>

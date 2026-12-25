@@ -38,7 +38,7 @@ export default function ContactPage() {
         title="Get in touch"
         description="I’m looking for junior software and full-stack developer roles. You can reach me in English or Spanish."
       />
-      <div className={siteKey ? "grid items-start gap-6 xl:grid-cols-2" : "max-w-2xl"}>
+      <div className="grid items-start gap-6 xl:grid-cols-2">
         <GlassCard>
           <h2 className="sr-only sm:not-sr-only sm:text-2xl">{siteConfig.name}</h2>
           <p className="flex items-center sm:mt-2 gap-3 text-muted">
@@ -59,11 +59,9 @@ export default function ContactPage() {
             </a>
           </div>
         </GlassCard>
-        {siteKey && (
-          <GlassCard>
-            <ContactForm siteKey={siteKey} />
-          </GlassCard>
-        )}
+        <GlassCard className="min-w-0">
+          <ContactForm siteKey={siteKey} />
+        </GlassCard>
       </div>
     </section>
   );

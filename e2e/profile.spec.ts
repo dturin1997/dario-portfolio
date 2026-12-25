@@ -10,6 +10,9 @@ test("read the resume and download the original PDF", async ({ page }) => {
   await expect(page.getByText(/Kelvion/)).toBeVisible();
   const path = "/Dario-Turin-Resume.pdf";
   await expect(page.getByRole("link", { name: "View PDF" })).toHaveAttribute("href", path);
+  const attachment = await page.request.get(path + "?download=1");
+  expect(attachment.headers()["content-disposition"]).toContain("attachment");
+  expect((await page.request.get(path)).headers()["content-disposition"]).toBeUndefined();
   const download = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download PDF" }).click();
   const file = await download;
@@ -37,4 +40,14 @@ test("the portrait loads beside the introduction on phones and desktops", async 
     expect(box.x + box.width).toBeLessThanOrEqual(width);
     expect(box.y + box.height).toBeLessThan(800);
   }
+});
+
+test("contact offers a message form without requiring a mail service", async ({ page }) => {
+  await page.goto("/contact");
+  const form = page.getByRole("form", { name: "Send a message" });
+  await expect(form).toBeVisible();
+  for (const name of ["Name", "Email", "Subject", "Message"]) {
+    await expect(form.getByLabel(name, { exact: true })).toHaveAttribute("required", "");
+  }
+  await expect(form.getByRole("button", { name: /Open email app|Send message/ })).toBeVisible();
 });

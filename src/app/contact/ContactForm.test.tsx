@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
-import { ContactForm } from "./ContactForm";
+import { ContactForm, emailDraft } from "./ContactForm";
 
 vi.mock("next/script", () => ({ default: () => null }));
 
@@ -40,4 +40,18 @@ test("preserves the draft on delivery failure and clears it on acceptance", asyn
   await view.findByText(/accepted for delivery/);
   expect(message.value).toBe("");
   expect(send).toHaveBeenCalledTimes(2);
+});
+
+test("email drafts preserve punctuation and line breaks without adding recipients", () => {
+  const data = new FormData();
+  expect(emailDraft(data)).toBeNull();
+  data.set("name", "José");
+  data.set("email", "test+one@example.org");
+  data.set("message", "Hello!\nC# & SQL");
+  data.set("subject", "Work & projects?");
+  const draft = new URL(emailDraft(data)!);
+  expect(draft.protocol).toBe("mailto:");
+  expect(draft.pathname).toBe("dj.turin@hotmail.com");
+  expect(draft.searchParams.get("subject")).toBe("Work & projects?");
+  expect(draft.searchParams.get("body")).toBe("Hello!\r\nC# & SQL\r\n\r\nJosé\r\ntest+one@example.org");
 });
