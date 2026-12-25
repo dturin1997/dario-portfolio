@@ -170,3 +170,52 @@
     height: 1rem;
   }
 }
+
+/* =========================================
+   Semi-wheel navigation — Static prototype
+   ========================================= */
+
+.semi-wheel-desktop-preview,
+.semi-wheel-mobile-preview {
+  display: none;
+}
+
+/* Mobile and tablet portrait */
+
+@media
+  (max-width: 1023px)
+  and (orientation: portrait)
+  and (min-height: 600px) {
+
+  .semi-wheel-mobile-preview {
+    display: block;
+
+    width: min(100%, 280px);
+
+    margin-inline: auto;
+    margin-bottom: 0.5rem;
+  }
+
+  .app-footer-region {
+    padding-bottom:
+      calc(17rem + env(safe-area-inset-bottom));
+  }
+
+  html {
+    scroll-padding-bottom:
+      calc(17rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Desktop */
+
+@media
+  (min-width: 1024px)
+  and (min-height: 800px) {
+
+  .semi-wheel-desktop-preview {
+    display: block;
+
+    margin-bottom: 1.5rem;
+  }
+}

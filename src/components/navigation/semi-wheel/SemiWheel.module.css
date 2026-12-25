@@ -1,0 +1,87 @@
+.wheel {
+  position: relative;
+
+  width: 100%;
+
+  flex-shrink: 0;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.desktop {
+  max-width: 260px;
+}
+
+.mobile {
+  max-width: 360px;
+
+  margin-inline: auto;
+}
+
+.svg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  overflow: hidden;
+}
+
+/* Continuous semi-wheel surface */
+
+.wheelSurface {
+  fill: color-mix(
+    in srgb,
+    var(--surface) 20%,
+    transparent
+  );
+}
+
+/* Individual navigation sectors */
+
+.sector {
+  fill: color-mix(
+    in srgb,
+    var(--surface) 45%,
+    transparent
+  );
+
+  stroke: var(--glass-border);
+  stroke-width: 1;
+}
+
+/* Active section */
+
+.active {
+  fill: color-mix(
+    in srgb,
+    var(--accent-active) 80%,
+    transparent
+  );
+
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+/* Wheel boundaries */
+
+.outline {
+  fill: none;
+
+  stroke: var(--glass-border);
+  stroke-width: 1.5;
+}
+
+/* Central hub */
+
+.hub {
+  fill: color-mix(
+    in srgb,
+    var(--background-secondary) 85%,
+    transparent
+  );
+
+  stroke: var(--glass-border);
+  stroke-width: 1.5;
+}

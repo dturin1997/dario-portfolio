@@ -6,6 +6,9 @@ import { Footer } from "@/components/layout/Footer";
 import { TemporaryNavigation } from
   "@/components/navigation/TemporaryNavigation";
 
+import { SemiWheel } from
+  "@/components/navigation/semi-wheel/SemiWheel";
+
 interface AppShellProps {
   children: ReactNode;
 }
@@ -18,9 +21,25 @@ export function AppShell({
       <Header />
 
       <div className="app-shell-grid">
+
         {/* Shared navigation region */}
 
         <div className="app-navigation-region">
+
+          {/* Desktop semi-wheel prototype */}
+
+          <div className="semi-wheel-desktop-preview">
+            <SemiWheel orientation="desktop" />
+          </div>
+
+          {/* Mobile semi-wheel prototype */}
+
+          <div className="semi-wheel-mobile-preview">
+            <SemiWheel orientation="mobile" />
+          </div>
+
+          {/* Existing accessible navigation */}
+
           <Suspense
             fallback={
               <div
@@ -35,6 +54,7 @@ export function AppShell({
           >
             <TemporaryNavigation />
           </Suspense>
+
         </div>
 
         {/* Route content */}
