@@ -20,10 +20,10 @@ Paths relative to the private archive:
 - cross-device/projects.webp
 
 ## Design guidance
-Use AGENTS.md and existing design tokens as authoritative. Dark burgundy landscape and portrait drafts are the primary visual direction. Mobile drafts use warmer nature imagery and a bottom semicircular navigation wheel; borrow layout and interaction, not their alternate palette. Portrait About Me 02 is a light architectural alternative, not the initial theme.
+Use AGENTS.md and existing design tokens as authoritative. Dark burgundy landscape and portrait drafts are the primary visual direction. The original mobile drafts predate the infinite-loop bottom ribbon. Follow the current mobile navigation design and dark burgundy palette. Portrait About Me 02 is a light architectural alternative, not the initial theme.
 - Desktop landscape: left semi-wheel, spacious content area, restrained architectural line art, compact header/social links, translucent bordered panels.
 - Desktop portrait: left wheel, stacked content panels, responsive typography and project grid.
-- Mobile: bottom wheel where space permits, vertical scrolling, compact header, readable single-column content, no content obscured by navigation.
+- Mobile portrait and landscape: fixed full-width bottom ribbon with continuous bidirectional swiping, vertical scrolling, compact header, readable single-column content, no content obscured by navigation.
 - About Me: approved portrait, introductory heading, biography, skills, career goals and calls to action.
 - Resume: structured experience, education, skills, certifications and PDF actions; stack on narrow screens.
 - Projects: category controls, cards with thumbnails, technology badges, links and status; multi-column on wide screens and single-column on narrow screens.

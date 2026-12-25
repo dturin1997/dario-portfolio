@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.use({ hasTouch: true, reducedMotion: "reduce" });
 
 for (const [width, height] of [[390, 844], [844, 390]]) {
-  test(`bottom tape loops in both directions at ${width}×${height}`, async ({ page }) => {
+  test(`bottom ribbon loops in both directions at ${width}×${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
     const tape = page.getByRole("navigation", { name: "Primary navigation" });

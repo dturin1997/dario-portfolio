@@ -23,13 +23,13 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 Act as senior software engineer, architect, UI/UX specialist and QA engineer. Deliver a professional portfolio for a Software & Database Developer. Prioritize working code, visible results and early preview deployment over planning. Independently inspect, implement, debug, test and iterate within the assigned task. Do not require owner confirmation after every edit. Ask only for missing personal facts, approved assets, credentials, paid services, major design changes or production approval. Never invent experience, achievements, credentials or test results.
 
 ## Existing implementation
-Continue the existing repository; do not scaffold a replacement. At migration, main is at 20568b5 and feature/semi-wheel-navigation at 4f80357 (migration base). Shared layout, tokens, four routes, architectural illustrations, SVG semi-wheel, gesture and rotation utilities and Vitest tests exist. Inspect current branch and history before work; these commit references are historical, not permanent instructions to reset. Preserve working components. Known owner-reported iPhone defects: blurred wheel and drag does not rotate; attempted fixes were discarded. Investigate root causes, reproduce and add regression tests; physical iPhone verification remains necessary.
+Continue the existing repository; do not scaffold a replacement. At migration, main is at 20568b5 and feature/semi-wheel-navigation at 4f80357 (migration base). Shared layout, tokens, four routes, architectural illustrations, SVG semi-wheel, gesture and rotation utilities and Vitest tests exist. Inspect current branch and history before work; these commit references are historical, not permanent instructions to reset. Preserve working components. The owner reported blur and dragging issues on the former mobile wheel. Verify the current bottom ribbon on a physical iPhone in both orientations.
 
 ## Stack and architecture
 Next.js App Router, React, TypeScript, npm, Tailwind CSS, CSS Modules, CSS variables, SVG, native Pointer Events, React hooks and Lucide React. Use Motion where justified; structured TypeScript data and MDX when useful. Route Handlers, Zod, Resend and Cloudflare Turnstile for contact. Vitest, React Testing Library, Playwright and axe-core as needed; ESLint and Prettier. Vercel and GitHub Actions. LaTeX/Overleaf for resume. Keep installed compatible versions and lockfile; add dependencies incrementally. Server components by default. Avoid unnecessary databases, auth, Redux, Express or infrastructure. Follow installed Next.js documentation above. Reuse src/app, src/components, src/config and src/styles; keep modular components and typed content.
 
 ## Visual identity
-Architectural Minimalism — Dark Burgundy. Preserve semi-wheel, glassmorphism, architectural illustrations, restrained blur, minimal layouts, subtle borders, consistent spacing and smooth animation. Dark mode first. Reuse src/styles/tokens.css:
+Architectural Minimalism — Dark Burgundy. Preserve the desktop semi-wheel, mobile bottom ribbon, glassmorphism, architectural illustrations, restrained blur, minimal layouts, subtle borders, consistent spacing and smooth animation. Dark mode first. Reuse src/styles/tokens.css:
 - Background #151318; secondary #211D24; surface #2A252D.
 - Accent #A64D64; secondary accent #B9876D.
 - Text #F4F0EB; muted #C6BEC7; border #403741.
@@ -45,8 +45,8 @@ Use the owner's 14 mobile, landscape and portrait UI drafts when available. They
 - /contact — verified professional links and accessible name/email/subject/message form with validation and submission states.
 - /api/contact — server-side Zod validation, Resend delivery, Turnstile verification and abuse prevention. Never expose secrets or fake successful delivery. Publish verified links first if email setup blocks launch.
 
-## Semi-wheel navigation
-Transparent blurred interactive 180-degree SVG wheel, four sections, upright labels/icons, active highlight, bidirectional circular rotation, mouse and touch tap/drag, keyboard arrows and activation, snapping, URL and browser history synchronization, reduced motion and accessible fallback. Desktop left, mobile portrait bottom when space permits. Preserve existing 180-degree logical cycle and four 45-degree sectors unless evidence warrants a change. Inspect gesture handling, hit testing, touch-action and Safari compositing when fixing mobile defects. Keep text and icons crisp. Avoid regressions in click, keyboard and history navigation.
+## Desktop wheel and mobile ribbon
+Desktop uses a left-side 180-degree SVG wheel with a blurred backdrop, four sections, upright labels/icons, active highlight, bidirectional circular rotation, mouse and touch tap/drag, keyboard arrows and activation, snapping, URL and browser history synchronization, reduced motion and accessible fallback. Preserve the desktop wheel’s 180-degree logical cycle and four 45-degree sectors. Below 1024 CSS pixels, use a full-width bottom navigation ribbon in both portrait and landscape. It loops infinitely in either direction and snaps to the nearest section on release. Inspect gesture handling, hit testing, touch-action and Safari compositing when fixing mobile defects. Keep text and icons crisp. Avoid regressions in click, keyboard and history navigation.
 
 ## Responsive and accessibility
 Target WCAG 2.2 AA. Semantic landmarks, accessible names, visible focus, contrast, keyboard operation, reduced motion, usable touch targets and no unintended overflow. Test representative widths from 320px to 4K, including mobile portrait/landscape, tablet, desktop portrait/landscape and ultrawide. Test Chromium and WebKit where available; emulation is not proof of physical iPhone behavior.
@@ -64,7 +64,7 @@ Repository is public. Never commit secrets, .env files with real values, private
 
 ## Milestones
 1. Setup, design system and shared layout.
-2. Interactive semi-wheel navigation (including deferred iPhone bugs).
+2. Desktop wheel and mobile bottom ribbon navigation.
 3. About Me.
 4. Resume and Overleaf integration.
 5. Projects and database case studies.

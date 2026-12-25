@@ -5,7 +5,7 @@ Start tasks from chore/codex-migration until its changes are approved and integr
 ## Execution priorities
 1. Establish a verified baseline with bash scripts/codex-setup.sh and bash scripts/verify.sh. Inspect CI results and fix failures.
 2. Add compatible Playwright Chromium/WebKit, component and axe accessibility coverage; integrate into CI.
-3. Investigate deferred iPhone gesture and blur issues. Keep physical-device acceptance open until owner verifies.
+3. Verify the rotating wheel on desktop and the infinite-loop bottom ribbon on mobile in portrait and landscape. Keep physical iPhone acceptance open until the owner verifies the ribbon.
 4. Complete About Me and Resume using approved content and assets.
 5. Implement projects catalog, filters, detail routes and database case studies.
 6. Complete contact links and secure email form; defer credentials-dependent functionality if necessary.

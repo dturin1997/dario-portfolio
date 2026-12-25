@@ -74,7 +74,7 @@ test("drag moves continuously and snaps to the nearest section", async ({ page, 
   const svg = isMobile ? nav(page) : wheel(page);
   await expect(svg).toBeVisible();
   const box = await svg.boundingBox();
-  if (!box) throw new Error("Missing wheel bounds");
+  if (!box) throw new Error("Missing navigation bounds");
   const radius = box.height * 170 / 520;
   const x = box.x;
   const y = box.y + box.height / 2;
@@ -82,7 +82,7 @@ test("drag moves continuously and snaps to the nearest section", async ({ page, 
   const touch = isMobile && browserName === "chromium"
     ? await page.context().newCDPSession(page)
     : null;
-  // Drag horizontally on the tape or along the arc of the desktop wheel.
+  // Drag horizontally on the mobile ribbon or along the arc of the desktop wheel.
   for (let delta = 0; delta <= 36; delta += 3) {
     const angle = (22.5 - delta) * Math.PI / 180;
     const point = isMobile
