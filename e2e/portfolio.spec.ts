@@ -16,7 +16,9 @@ async function checkRoute(page: Page, index: number) {
   await expect(page).toHaveURL(path);
   await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
   await expect(nav(page).locator('[aria-current="page"]')).toHaveAttribute("href", path);
-  await expect(wheel(page)).toHaveAttribute("data-rotation", String(-45 * index));
+  if (await wheel(page).isVisible()) {
+    await expect(wheel(page)).toHaveAttribute("data-rotation", String(-45 * index));
+  }
 }
 
 async function checkWidth(page: Page) {
@@ -28,8 +30,9 @@ routes.forEach(([path], index) => {
     expect((await page.goto(path))?.ok()).toBe(true);
     await checkRoute(page, index);
     await checkWidth(page);
-    await expect(wheel(page)).toBeInViewport({ ratio: 0.99 });
-    await expect(wheel(page)).toHaveAttribute("viewBox", isMobile ? "0 0 520 260" : "0 0 260 520");
+    await expect(nav(page)).toBeInViewport({ ratio: 0.99 });
+    if (isMobile) await expect(wheel(page)).toBeHidden();
+    else await expect(wheel(page)).toHaveAttribute("viewBox", "0 0 260 520");
   });
 
   test(path + " meets automated WCAG A and AA checks", async ({ page }) => {
@@ -45,7 +48,7 @@ routes.forEach(([path], index) => {
   });
 });
 
-test("click or tap updates the wheel through back and forward", async ({ page, hasTouch }) => {
+test("click or tap updates navigation through back and forward", async ({ page, hasTouch }) => {
   await page.goto("/");
   const projects = nav(page).locator('a[href="/projects"]');
   if (hasTouch) await projects.tap();
@@ -66,23 +69,25 @@ test("Tab and Enter activate a section", async ({ page }) => {
   await checkRoute(page, 1);
 });
 
-test("drag rotates continuously and snaps to the nearest sector", async ({ page, isMobile, browserName }) => {
+test("drag moves continuously and snaps to the nearest section", async ({ page, isMobile, browserName }) => {
   await page.goto("/");
-  const svg = wheel(page);
+  const svg = isMobile ? nav(page) : wheel(page);
   await expect(svg).toBeVisible();
   const box = await svg.boundingBox();
   if (!box) throw new Error("Missing wheel bounds");
-  const radius = (isMobile ? box.width : box.height) * 170 / 520;
-  const x = box.x + (isMobile ? box.width / 2 : 0);
-  const y = box.y + (isMobile ? box.height : box.height / 2);
+  const radius = box.height * 170 / 520;
+  const x = box.x;
+  const y = box.y + box.height / 2;
   // Chromium exposes touch sequences via CDP. WebKit supports tap and mouse drag.
   const touch = isMobile && browserName === "chromium"
     ? await page.context().newCDPSession(page)
     : null;
-  // Follow an arc from inside Projects, away from the gaps between links.
+  // Drag horizontally on the tape or along the arc of the desktop wheel.
   for (let delta = 0; delta <= 36; delta += 3) {
-    const angle = (22.5 - delta - (isMobile ? 90 : 0)) * Math.PI / 180;
-    const point = { x: x + radius * Math.cos(angle), y: y + radius * Math.sin(angle) };
+    const angle = (22.5 - delta) * Math.PI / 180;
+    const point = isMobile
+      ? { x: box.x + box.width * (0.625 - delta / 180), y: box.y + box.height / 2 }
+      : { x: x + radius * Math.cos(angle), y: y + radius * Math.sin(angle) };
     if (touch) {
       await touch.send("Input.dispatchTouchEvent", {
         type: delta ? "touchMove" : "touchStart",
@@ -93,14 +98,19 @@ test("drag rotates continuously and snaps to the nearest sector", async ({ page,
       if (!delta) await page.mouse.down();
     }
   }
-  await expect(svg).toHaveAttribute("data-gesture-phase", "dragging");
-  const rotation = Number(await svg.getAttribute("data-rotation"));
-  expect(rotation).toBeLessThan(-22.5);
-  expect(rotation).toBeGreaterThan(-45);
+  if (isMobile) {
+    const active = await svg.locator('a[aria-current="page"]').boundingBox();
+    expect(active!.x).toBeLessThan(box.width / 8);
+  } else {
+    await expect(svg).toHaveAttribute("data-gesture-phase", "dragging");
+    const rotation = Number(await svg.getAttribute("data-rotation"));
+    expect(rotation).toBeLessThan(-22.5);
+    expect(rotation).toBeGreaterThan(-45);
+  }
   if (touch) await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   else await page.mouse.up();
   await checkRoute(page, 1);
-  await expect(svg).toHaveAttribute("data-gesture-phase", "idle");
+  if (!isMobile) await expect(svg).toHaveAttribute("data-gesture-phase", "idle");
 });
 
 test("compact layouts retain all navigation links", async ({ page, isMobile }) => {

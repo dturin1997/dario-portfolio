@@ -5,7 +5,7 @@ Baseline: migration from feature/semi-wheel-navigation commit 4f80357. Repositor
 | Milestone | Status | Remaining work |
 | --- | --- | --- |
 | 1 Setup, layout, design system | Implemented | Regression checks |
-| 2 Semi-wheel navigation | Partial | Verify drag and sharpness on physical iPhone after capture and backdrop changes |
+| 2 Desktop wheel and mobile tape | Partial | Verify dragging and snapping on a physical phone in both orientations |
 | 3 About Me | Implemented | Review portrait and biography in preview |
 | 4 Resume | Implemented | Keep HTML and the approved ATS PDF synchronized |
 | 5 Projects | Partial | Approved database case studies, diagrams and results |

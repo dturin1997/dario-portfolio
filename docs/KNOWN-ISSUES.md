@@ -16,3 +16,7 @@ Do not claim device bugs fixed solely from desktop or emulated tests. Record exa
 ### Desktop regression evidence
 
 System Chromium 156 at 390 × 844 passed bidirectional touch dragging with native CDP input, including a simulated rejected SVG capture transfer. A separate masked backdrop removed sharp page text showing through the wheel in Chromium screenshot comparisons. The original iPhone behavior was not reproduced. Keep both issues open pending physical Safari checks of drag, snap, tap and foreground sharpness.
+
+### Mobile navigation change
+
+Below 1024 CSS pixels, both orientations now use a horizontal strip instead of the SVG wheel. The original wheel reports above are historical for these layouts. On physical iPhone, check that a horizontal swipe moves the strip, releasing snaps to a single section, and swiping from Contact to About Me and back wraps correctly. Check tap, vertical page scrolling and bottom safe-area clearance in both orientations. Desktop retains the SVG wheel.

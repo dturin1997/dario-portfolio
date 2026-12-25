@@ -37,7 +37,7 @@ test("filter and read a case study on a narrow phone", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Architecture" })).toBeVisible();
 });
 
-test("scroll targets clear the wheel and compact navigation", async ({ page }) => {
+test("scroll targets clear the mobile tape", async ({ page }) => {
   await page.goto("/");
   for (const [width, height] of [
     [320, 568], [390, 844], [430, 932], [568, 320], [768, 1024],

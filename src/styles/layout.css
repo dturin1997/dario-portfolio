@@ -33,8 +33,7 @@
 
   z-index: 40;
 
-  padding: 0.5rem 0.75rem
-    max(0.75rem, env(safe-area-inset-bottom));
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 
   background: rgb(21 19 24 / 90%);
 
@@ -43,7 +42,7 @@
 
 /* Keep scroll targets and the end of the page above fixed navigation. */
 html {
-  --navigation-clearance: calc(7rem + env(safe-area-inset-bottom));
+  --navigation-clearance: calc(5.5rem + env(safe-area-inset-bottom));
   scroll-padding-block: 1rem var(--navigation-clearance);
 }
 
@@ -111,13 +110,8 @@ html {
     padding-block: 1.25rem;
   }
 
-  .app-navigation-region {
-    padding: 0.25rem 0.75rem
-      max(0.25rem, env(safe-area-inset-bottom));
-  }
-
   html {
-    --navigation-clearance: calc(4.5rem + env(safe-area-inset-bottom));
+    --navigation-clearance: calc(5rem + env(safe-area-inset-bottom));
   }
 }
 
@@ -144,88 +138,19 @@ html {
   }
 }
 
-/* Temporary navigation refinements */
-
-.temporary-navigation-label {
-  overflow-wrap: normal;
-}
-
-/* Compact landscape navigation */
-
-@media
-  (orientation: landscape)
-  and (max-height: 500px)
-  and (max-width: 1023px) {
-
-  .temporary-navigation {
-    padding: 0.25rem;
-  }
-
-  .temporary-navigation-link {
-    min-height: 2.75rem;
-
-    flex-direction: row;
-
-    gap: 0.5rem;
-
-    padding-block: 0.375rem;
-  }
-
-  .temporary-navigation-link svg {
-    width: 1rem;
-    height: 1rem;
-  }
-}
-
-/* =========================================
-   Functional semi-wheel navigation
-   ========================================= */
-
+/* Mobile tape, desktop wheel and short desktop fallback */
 .semi-wheel-desktop-preview,
-.semi-wheel-mobile-preview {
+.navigation-fallback {
   display: none;
 }
 
-.navigation-fallback {
-  display: block;
-}
-
-/* Mobile and tablet portrait */
-
-@media
-  (min-width: 360px)
-  and (max-width: 1023px)
-  and (orientation: portrait)
-  and (min-height: 700px) {
-
-  .semi-wheel-mobile-preview {
-    display: block;
-
-    width: min(100%, 420px);
-
-    margin-inline: auto;
-  }
-
-  .navigation-fallback {
+@media (min-width: 1024px) {
+  .mobile-navigation {
     display: none;
   }
 
-  .app-navigation-region {
-    padding: 0 0.5rem
-      env(safe-area-inset-bottom);
-
-    background: transparent;
-
-    backdrop-filter: none;
-
-    pointer-events: none;
-  }
-
-  html {
-    /* The mobile SVG is half as tall as its width, capped at 420px. */
-    --navigation-clearance: calc(
-      min(50vw - 0.5rem, 210px) + 1rem + env(safe-area-inset-bottom)
-    );
+  .navigation-fallback {
+    display: block;
   }
 }
 

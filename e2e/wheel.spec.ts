@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: "reduce" });
+test.use({ viewport: { width: 1440, height: 900 }, hasTouch: true, reducedMotion: "reduce" });
 
 test("touch drag snaps, wraps and restores history", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "Native touch movement uses Chromium CDP");
@@ -16,12 +16,12 @@ test("touch drag snaps, wraps and restores history", async ({ page, browserName 
       });
     }
     for (let i = 0; i <= 10; i++) {
-      const angle = (-112.5 + direction * i * 4.5) * Math.PI / 180;
+      const angle = (-22.5 + direction * i * 4.5) * Math.PI / 180;
       await session.send("Input.dispatchTouchEvent", {
         type: i ? "touchMove" : "touchStart",
         touchPoints: [{
-          x: box.x + box.width * (0.5 + 0.33 * Math.cos(angle)),
-          y: box.y + box.height + box.width * 0.33 * Math.sin(angle),
+          x: box.x + box.height * 0.33 * Math.cos(angle),
+          y: box.y + box.height * (0.5 + 0.33 * Math.sin(angle)),
         }],
       });
     }
@@ -80,21 +80,21 @@ test("touch cancellation restores the route and permits another drag", async ({ 
       pointerType: "touch",
       isPrimary: true,
       button: 0,
-      clientX: box.x + box.width * (0.5 + 0.33 * Math.cos(angle)),
-      clientY: box.y + box.height + box.width * 0.33 * Math.sin(angle),
+      clientX: box.x + box.height * 0.33 * Math.cos(angle),
+      clientY: box.y + box.height * (0.5 + 0.33 * Math.sin(angle)),
     });
   }
 
-  await touch("pointerdown", -112.5);
-  await touch("pointermove", -150);
+  await touch("pointerdown", -22.5);
+  await touch("pointermove", -60);
   await expect(wheel).toHaveAttribute("data-gesture-phase", "dragging");
-  await touch("pointercancel", -150);
+  await touch("pointercancel", -60);
   await expect(wheel).toHaveAttribute("data-gesture-phase", "idle");
   await expect(wheel).toHaveAttribute("data-rotation", "0");
   await expect(page).toHaveURL("/");
 
-  await touch("pointerdown", -112.5);
-  await touch("pointermove", -157.5);
-  await touch("pointerup", -157.5);
+  await touch("pointerdown", -22.5);
+  await touch("pointermove", -67.5);
+  await touch("pointerup", -67.5);
   await expect(page).toHaveURL("/resume");
 });
