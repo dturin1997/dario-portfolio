@@ -7,7 +7,7 @@ const valid = { success: true, hostname: "example.org", action: "contact" };
 beforeEach(() => {
   provider.mockReset();
   vi.stubGlobal("fetch", provider);
-  for (const key of ["TURNSTILE_SECRET_KEY", "RESEND_API_KEY", "CONTACT_FROM", "CONTACT_TO"]) {
+  for (const key of ["TURNSTILE_SITE_KEY", "TURNSTILE_SECRET_KEY", "RESEND_API_KEY", "CONTACT_FROM", "CONTACT_TO"]) {
     vi.stubEnv(key, "fixture");
   }
   vi.stubEnv("TURNSTILE_HOSTNAME", valid.hostname);
@@ -45,4 +45,31 @@ test("requires a provider id before accepting mail", async () => {
       .mockResolvedValueOnce(Response.json(status === 202 ? { id: "fixture" } : {}));
     expect((await submit()).status).toBe(status);
   }
+});
+
+test("the endpoint stays disabled when the widget is unconfigured", async () => {
+  vi.stubEnv("TURNSTILE_SITE_KEY", " ");
+  expect((await submit()).status).toBe(503);
+  expect(provider).not.toHaveBeenCalled();
+});
+
+test("limits streamed request bytes even without Content-Length", async () => {
+  const chunk = new TextEncoder().encode("é".repeat(8192));
+  const cancel = vi.fn();
+  const body = new ReadableStream({
+    start(controller) {
+      for (let i = 0; i < 4; i++) controller.enqueue(chunk);
+      controller.close();
+    },
+    cancel,
+  });
+  const request = new Request("https://example.org/api/contact", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body,
+    duplex: "half",
+  } as RequestInit);
+  expect((await POST(request)).status).toBe(413);
+  expect(cancel).toHaveBeenCalledOnce();
+  expect(provider).not.toHaveBeenCalled();
 });

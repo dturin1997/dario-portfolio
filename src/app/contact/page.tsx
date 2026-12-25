@@ -1,3 +1,4 @@
+import { contactConfig } from "./config";
 import { ContactForm } from "./ContactForm";
 import type { Metadata } from "next";
 
@@ -18,10 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const siteKey = process.env.TURNSTILE_SITE_KEY;
-  const enabled = siteKey && process.env.TURNSTILE_SECRET_KEY &&
-    process.env.TURNSTILE_HOSTNAME && process.env.RESEND_API_KEY &&
-    process.env.CONTACT_FROM && process.env.CONTACT_TO;
+  const siteKey = contactConfig()?.siteKey;
 
   return (
     <section className="space-y-8">
@@ -54,7 +52,7 @@ export default function ContactPage() {
           <SocialLinks className="mt-6" />
 
         </GlassCard>
-        {enabled && siteKey && (
+        {siteKey && (
           <GlassCard>
             <ContactForm siteKey={siteKey} />
           </GlassCard>
