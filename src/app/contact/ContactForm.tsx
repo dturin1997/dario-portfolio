@@ -64,7 +64,9 @@ export function ContactForm({ siteKey }: { siteKey?: string }) {
       } else if (response.status === 400) {
         setStatus("Check your email and fill in all fields with more than spaces.");
       } else {
-        setStatus("Unable to send. Verify again or use a profile link.");
+        setStatus(response.status === 403
+          ? "Verification failed. Wait for a new check to finish, then send again. Your message is still here."
+          : `Unable to send. Try again later or email ${siteConfig.email} directly.`);
       }
     } catch {
       setStatus("Could not confirm delivery. Check your connection.");

@@ -21,6 +21,7 @@ afterEach(() => {
 
 test("preserves the draft on delivery failure and clears it on acceptance", async () => {
   const send = vi.fn()
+    .mockResolvedValueOnce({ status: 403 })
     .mockResolvedValueOnce({ status: 502 })
     .mockResolvedValueOnce({ status: 202 });
   vi.stubGlobal("fetch", send);
@@ -34,12 +35,15 @@ test("preserves the draft on delivery failure and clears it on acceptance", asyn
   form.append(token);
   fireEvent.change(message, { target: { value: "Hello" } });
   fireEvent.submit(form);
+  await view.findByText(/Verification failed/);
+  expect(message.value).toBe("Hello");
+  fireEvent.submit(form);
   await view.findByText(/Unable to send/);
   expect(message.value).toBe("Hello");
   fireEvent.submit(form);
   await view.findByText(/accepted for delivery/);
   expect(message.value).toBe("");
-  expect(send).toHaveBeenCalledTimes(2);
+  expect(send).toHaveBeenCalledTimes(3);
   expect(send).toHaveBeenCalledWith("/api/contact", expect.objectContaining({ method: "POST" }));
 });
 

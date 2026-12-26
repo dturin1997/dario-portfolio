@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import { formatInquiry } from "./email";
 import { contactConfig } from "../../contact/config";
 import { z } from "zod";
@@ -46,6 +47,15 @@ async function readSubmission(request: Request) {
   return new Response(null, { status: 400 });
 }
 
+// Both public portfolio domains serve the form. Never trust arbitrary subdomains
+// or derive the allowed hosts from a request header.
+const productionHost = new URL(siteConfig.url).hostname;
+
+function matchesWidgetHost(host: unknown, configured: string) {
+  return host === configured ||
+    (configured === productionHost && host === `www.${productionHost}`);
+}
+
 export async function POST(request: Request) {
   const config = contactConfig();
   if (!config) return new Response(null, { status: 503 });
@@ -65,7 +75,7 @@ export async function POST(request: Request) {
     });
     if (!verification.ok) return new Response(null, { status: 502 });
     const result = await verification.json();
-    if (result.success !== true || result.hostname !== config.hostname || result.action !== "contact") {
+    if (result.success !== true || !matchesWidgetHost(result.hostname, config.hostname) || result.action !== "contact") {
       return new Response(null, { status: 403 });
     }
     const sent = await fetch("https://api.resend.com/emails", {
