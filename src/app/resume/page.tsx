@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/config/search";
 import Link from "next/link";
 import { bestOnlineShop, instaverse } from "../projects/catalog";
 import { ResumePdf } from "@/components/ui/ResumePdf";
@@ -6,10 +7,11 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/config/site";
 import { additionalRoles, developmentRoles, skills } from "@/config/resume";
 
-export const metadata = {
-  title: "Resume",
-  description: "Dario Turin’s software development experience, skills and education.",
-};
+export const metadata = pageMetadata(
+  "/resume",
+  "Software & Database Developer Resume",
+  "Review Dario Turin’s work at TIVIT and Shift Outsourcing, technical skills and education. Download his resume as a PDF.",
+);
 
 export default function ResumePage() {
   return (
@@ -20,6 +22,9 @@ export default function ResumePage() {
         description={`${siteConfig.title} · ${siteConfig.location}`}
       />
       <ResumePdf path={siteConfig.resumePdf} />
+      <Link href="/contact" className="inline-flex min-h-12 items-center text-focus underline underline-offset-4">
+        Contact me about a role
+      </Link>
       <div className="grid items-start gap-8 xl:grid-cols-[1.5fr_1fr]">
         <section className="space-y-6">
           <h2 className="text-3xl">Software development experience</h2>

@@ -4,7 +4,7 @@ export const siteConfig = {
   title: "Software & Database Developer",
 
   description:
-    "Professional portfolio of Dario Turin, focused on software development, databases, and reliable technical solutions.",
+    "Dario Turin is a software and database developer in Tulsa, Oklahoma. Explore his ASP.NET Core and SQL Server experience, React projects and resume.",
 
   url: "https://djturin.dev",
   resumePdf: "/Dario-Turin-Resume.pdf",
