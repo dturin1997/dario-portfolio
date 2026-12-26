@@ -1,3 +1,4 @@
+import { formatInquiry } from "./email";
 import { contactConfig } from "../../contact/config";
 import { z } from "zod";
 
@@ -74,9 +75,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         from: config.from,
         to: [config.to],
-        reply_to: data.email,
-        subject: `Portfolio inquiry — ${data.subject}`,
-        text: `${data.name} <${data.email}>\n\n${data.message}`,
+        ...formatInquiry(data),
       }),
     });
     if (sent.ok && (await sent.json()).id) return new Response(null, { status: 202 });
