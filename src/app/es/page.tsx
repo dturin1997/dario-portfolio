@@ -32,7 +32,7 @@ export default function SpanishPortfolio() {
         <h3 className="text-xl">TIVIT · Junio a septiembre de 2023</h3>
         <p>Como practicante full stack, desarrollé endpoints en ASP.NET Core para Volumetry, los conecté a la interfaz, mantuve la base de datos SQL Server y desplegué actualizaciones en IIS.</p>
         <h3 className="text-xl">Shift Outsourcing · Julio a septiembre de 2022</h3>
-        <p>Durante mis prácticas, implementé páginas adaptables para Conexo con HTML y CSS e incorporé validación de formularios con JavaScript.</p>
+        <p>Durante mis prácticas, diseñé y desarrollé desde cero dos páginas de aterrizaje para Conexo en WordPress, adapté el diseño a distintos tamaños de pantalla con HTML y CSS e incorporé validación de formularios con JavaScript.</p>
         <p>Estudié Diseño y Desarrollo de Software en Tecsup, Lima, Perú (2020–2023). Hablo español nativo e inglés avanzado.</p>
       </section>
       <section id="proyectos" className="scroll-mt-8 space-y-5">

@@ -92,8 +92,8 @@ export default function HomePage() {
           <p className="mt-4 max-w-prose leading-relaxed text-muted">
             At TIVIT, I built API endpoints for Volumetry, connected them to
             the interface and maintained the SQL Server database. At Shift
-            Outsourcing, I turned desktop and mobile designs into responsive
-            pages for Conexo.
+            Outsourcing, I designed and built two responsive landing pages
+            from scratch for Conexo.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">

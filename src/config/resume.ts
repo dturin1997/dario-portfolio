@@ -22,7 +22,7 @@ export const developmentRoles = [
     role: "Software Design and Development Trainee",
     dates: "Jul 2022 – Sep 2022",
     highlights: [
-      "Worked with UI designers to turn desktop and mobile designs into responsive HTML and CSS landing pages for Conexo.",
+      "Designed and built two responsive landing pages from scratch for Conexo using HTML and CSS in WordPress.",
       "Added JavaScript validation to the forms.",
     ],
   },
