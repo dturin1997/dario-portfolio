@@ -10,7 +10,7 @@ After setup, run `npx playwright install --with-deps chromium webkit` once. Run 
 
 ### Contact delivery
 
-The form opens a draft in the visitor’s email app by default. Direct delivery requires all six environment variables at build time. Set the public widget key in `TURNSTILE_SITE_KEY`, its secret in `TURNSTILE_SECRET_KEY`, and the exact allowed hostname without scheme or port in `TURNSTILE_HOSTNAME`. Set `RESEND_API_KEY`, a verified sender in `CONTACT_FROM`, and a fixed recipient in `CONTACT_TO`. Keep values in the hosting environment, never in Git. Rebuild after changes. Use separate preview settings and an approved test inbox for live checks. A 202 response means Resend accepted the request, not that it reached the inbox.
+The form sends through /api/contact and stays disabled until configured. Direct delivery requires five environment variables at build time. Set the public widget key in `TURNSTILE_SITE_KEY`, its secret in `TURNSTILE_SECRET_KEY`, and the exact allowed hostname without scheme or port in `TURNSTILE_HOSTNAME`. Set `RESEND_API_KEY` and a verified sender in `CONTACT_FROM`. The server uses the public portfolio email in siteConfig as the sole recipient. Keep values in the hosting environment, never in Git. Rebuild after changes. Use mocked providers for preview tests. A 202 response means Resend accepted the request, not that it reached the inbox.
 
 Desktop tests cover the rotating wheel. Mobile tests cover the full-width bottom ribbon and its infinite loop in portrait and landscape. Both layouts share the same routes and browser history. Chromium mobile uses emulated touch for dragging.
 WebKit mobile uses touch for taps and mouse input for dragging.

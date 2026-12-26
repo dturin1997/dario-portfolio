@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
-import { ContactForm, emailDraft } from "./ContactForm";
+import { ContactForm } from "./ContactForm";
 
 vi.mock("next/script", () => ({ default: () => null }));
 
@@ -40,18 +40,12 @@ test("preserves the draft on delivery failure and clears it on acceptance", asyn
   await view.findByText(/accepted for delivery/);
   expect(message.value).toBe("");
   expect(send).toHaveBeenCalledTimes(2);
+  expect(send).toHaveBeenCalledWith("/api/contact", expect.objectContaining({ method: "POST" }));
 });
 
-test("email drafts preserve punctuation and line breaks without adding recipients", () => {
-  const data = new FormData();
-  expect(emailDraft(data)).toBeNull();
-  data.set("name", "José");
-  data.set("email", "test+one@example.org");
-  data.set("message", "Hello!\nC# & SQL");
-  data.set("subject", "Work & projects?");
-  const draft = new URL(emailDraft(data)!);
-  expect(draft.protocol).toBe("mailto:");
-  expect(draft.pathname).toBe("dj.turin@hotmail.com");
-  expect(draft.searchParams.get("subject")).toBe("Work & projects?");
-  expect(draft.searchParams.get("body")).toBe("Hello!\r\nC# & SQL\r\n\r\nJosé\r\ntest+one@example.org");
+test("shows the contact address without launching a mail app when unconfigured", () => {
+  const view = render(<ContactForm />);
+  expect(view.getByRole("button", { name: "Send message" }).hasAttribute("disabled")).toBe(true);
+  expect(view.getByText(/dj\.turin@hotmail\.com/)).toBeTruthy();
+  expect(view.queryByRole("link")).toBeNull();
 });

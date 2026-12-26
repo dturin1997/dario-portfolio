@@ -7,7 +7,7 @@ const valid = { success: true, hostname: "example.org", action: "contact" };
 beforeEach(() => {
   provider.mockReset();
   vi.stubGlobal("fetch", provider);
-  for (const key of ["TURNSTILE_SITE_KEY", "TURNSTILE_SECRET_KEY", "RESEND_API_KEY", "CONTACT_FROM", "CONTACT_TO"]) {
+  for (const key of ["TURNSTILE_SITE_KEY", "TURNSTILE_SECRET_KEY", "RESEND_API_KEY", "CONTACT_FROM"]) {
     vi.stubEnv(key, "fixture");
   }
   vi.stubEnv("TURNSTILE_HOSTNAME", valid.hostname);
@@ -22,7 +22,7 @@ function submit(email = "sender@example.org") {
   return POST(new Request("https://example.org/api/contact", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ email, name: "Test", subject: "Hello", message: "Test", "cf-turnstile-response": "token" }),
+    body: JSON.stringify({ to: "other@example.org", email, name: "Test", subject: "Hello", message: "Test", "cf-turnstile-response": "token" }),
   }));
 }
 
@@ -72,4 +72,14 @@ test("limits streamed request bytes even without Content-Length", async () => {
   expect((await POST(request)).status).toBe(413);
   expect(cancel).toHaveBeenCalledOnce();
   expect(provider).not.toHaveBeenCalled();
+});
+
+test("routes mail only to the portfolio owner with the visitor as reply-to", async () => {
+  provider.mockResolvedValueOnce(Response.json(valid))
+    .mockResolvedValueOnce(Response.json({ id: "fixture" }));
+  expect((await submit()).status).toBe(202);
+  expect(JSON.parse(provider.mock.calls[1][1].body)).toMatchObject({
+    to: ["dj.turin@hotmail.com"],
+    reply_to: "sender@example.org",
+  });
 });

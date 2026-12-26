@@ -42,12 +42,12 @@ test("the portrait loads beside the introduction on phones and desktops", async 
   }
 });
 
-test("contact offers a message form without requiring a mail service", async ({ page }) => {
+test("contact shows the direct message form", async ({ page }) => {
   await page.goto("/contact");
   const form = page.getByRole("form", { name: "Send a message" });
   await expect(form).toBeVisible();
   for (const name of ["Name", "Email", "Subject", "Message"]) {
     await expect(form.getByLabel(name, { exact: true })).toHaveAttribute("required", "");
   }
-  await expect(form.getByRole("button", { name: /Open email app|Send message/ })).toBeVisible();
+  await expect(form.getByRole("button", { name: "Send message" })).toBeVisible();
 });
