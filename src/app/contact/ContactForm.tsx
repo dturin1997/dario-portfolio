@@ -16,16 +16,6 @@ function widget() {
 
 const unavailable = "Verification unavailable. Reload the page or use a profile link.";
 
-export function emailDraft(data: FormData) {
-  const subject = String(data.get("subject") ?? "").trim();
-  const name = String(data.get("name") ?? "").trim();
-  const message = String(data.get("message") ?? "").trim();
-  const email = String(data.get("email") ?? "").trim();
-  if (!subject || !name || !message || !email) return null;
-  const body = `${message}\n\n${name}\n${email}`.replace(/\r?\n/g, "\r\n");
-  return `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
 export function ContactForm({ siteKey }: { siteKey?: string }) {
   const container = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
@@ -55,16 +45,7 @@ export function ContactForm({ siteKey }: { siteKey?: string }) {
     if (pending) return;
     const form = event.currentTarget;
     const data = new FormData(form);
-    if (!siteKey) {
-      const draft = emailDraft(data);
-      if (!draft) {
-        setStatus("Enter your name, a subject and a message.");
-        return;
-      }
-      setStatus(`Send the draft in your email app. If it didn't open, copy your message and email ${siteConfig.email}.`);
-      window.location.href = draft;
-      return;
-    }
+    if (!siteKey) return;
     if (!data.get("cf-turnstile-response")) {
       setStatus("Complete the verification before sending.");
       return;
@@ -105,10 +86,10 @@ export function ContactForm({ siteKey }: { siteKey?: string }) {
       <h2 className="text-2xl">Send a message</h2>
       {!siteKey && (
         <p className="text-sm text-muted">
-          This form opens a draft in your email app. Review it there and press Send.
+          Message delivery is temporarily unavailable. You can email me at {siteConfig.email}.
         </p>
       )}
-      <fieldset disabled={pending} className="min-w-0 space-y-4">
+      <fieldset disabled={pending || !siteKey} className="min-w-0 space-y-4">
         {["name", "email", "subject"].map(name => (
           <label key={name} className="block">
             {name[0].toUpperCase() + name.slice(1)}
@@ -127,8 +108,8 @@ export function ContactForm({ siteKey }: { siteKey?: string }) {
         </label>
       </fieldset>
       {siteKey && <div ref={container} />}
-      <button type="submit" disabled={pending} className="min-h-12 rounded-lg bg-accent-active px-6">
-        {siteKey ? "Send message" : "Open email app"}
+      <button type="submit" disabled={pending || !siteKey} className="min-h-12 rounded-lg bg-accent-active px-6 disabled:cursor-not-allowed">
+        {pending ? "Sending…" : "Send message"}
       </button>
       <p role="status">{status}</p>
     </form>
