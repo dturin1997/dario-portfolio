@@ -83,3 +83,23 @@ test("routes mail only to the portfolio owner with the visitor as reply-to", asy
     reply_to: "sender@example.org",
   });
 });
+
+test.each([
+  ["djturin.dev", "contact", 202],
+  ["www.djturin.dev", "contact", 202],
+  ["www.djturin.dev", "other", 403],
+  ["instaverse.djturin.dev", "contact", 403],
+  ["www.djturin.dev.example.org", "contact", 403],
+])("validates the exact production hostname %s and action %s", async (hostname, action, status) => {
+  vi.stubEnv("TURNSTILE_HOSTNAME", "djturin.dev");
+  provider.mockResolvedValueOnce(Response.json({ success: true, hostname, action }))
+    .mockResolvedValueOnce(Response.json({ id: "fixture" }));
+  expect((await submit()).status).toBe(status);
+  expect(provider).toHaveBeenCalledTimes(status === 202 ? 2 : 1);
+});
+
+test("keeps the production alias out of other configurations", async () => {
+  provider.mockResolvedValueOnce(Response.json({ ...valid, hostname: "www.djturin.dev" }));
+  expect((await submit()).status).toBe(403);
+  expect(provider).toHaveBeenCalledOnce();
+});
