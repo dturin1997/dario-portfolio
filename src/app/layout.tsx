@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+import { PageAnalytics } from "@/components/layout/PageAnalytics";
+import sitemap from "./sitemap";
 import type { Metadata } from "next";
 import { ArchitecturalBackground } from
   "@/components/illustrations/ArchitecturalBackground";
@@ -79,6 +82,11 @@ export default function RootLayout({
         <AppShell>
           {children}
         </AppShell>
+        {process.env.VERCEL_ENV === "production" && (
+          <Suspense fallback={null}>
+            <PageAnalytics paths={sitemap().map(item => new URL(item.url).pathname)} />
+          </Suspense>
+        )}
       </body>
     </html>
   );

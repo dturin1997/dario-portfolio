@@ -11,3 +11,11 @@ The production origin is https://djturin.dev. Each published project in the cata
 5. In Performance, compare two equal periods after indexing. Separate name and domain searches from searches such as “Tulsa software developer” and “ASP.NET Core developer”. Check impressions, clicks and click-through rate by query and landing page. Compare with actual recruiter inquiries separately. Search Console cannot attribute an individual email to a search.
 
 Google generates [title links](https://developers.google.com/search/docs/appearance/title-link), [snippets](https://developers.google.com/search/docs/appearance/snippet) and [sitelinks](https://developers.google.com/search/docs/appearance/sitelinks) automatically. Results can differ by query and language.
+
+## Portfolio assets and measurement
+
+- The English profile and /es reference each other as language alternatives. The Spanish overview links to English technical details and the original PDF.
+- Regenerate the 1200 × 630 social JPEGs with `node scripts/share-cards.mjs` after installing Playwright Chromium, or point CHROMIUM_PATH at a local Chromium executable. Add a matching JPEG when adding a project slug. Preview images are static and do not load as page content.
+- Project screenshots are WebP captures of the public demos. Keep user posts, private accounts and customer data out of future captures.
+- Vercel Web Analytics runs only on production. The pageview filter drops unknown paths, hashes, query strings, custom events and visits with Do Not Track or Global Privacy Control enabled. Do not add form data to analytics. Review counts in Vercel under Analytics, within the Hobby plan allowance.
+- Monitor actual Core Web Vitals in Search Console once sufficient field data is available. Local browser timings vary with host load.
