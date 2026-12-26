@@ -1,3 +1,4 @@
+import { pageMetadata, profile } from "@/config/search";
 import {
   ArrowRight,
   CodeXml,
@@ -17,6 +18,12 @@ import { SectionHeading } from
 
 import Image from "next/image";
 import portrait from "./dario-turin.webp";
+
+export const metadata = pageMetadata(
+  "/",
+  `${siteConfig.name} | ${siteConfig.title}`,
+  siteConfig.description,
+);
 
 const developmentAreas = [
   {
@@ -46,6 +53,10 @@ const developmentAreas = [
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, "\\u003c") }}
+      />
       <section
         aria-label="Introduction"
         className="
@@ -73,14 +84,15 @@ export default function HomePage() {
 
         <div className="col-span-2 lg:col-span-1 lg:self-start">
           <p className="mt-5 max-w-prose leading-relaxed text-muted">
-            I’m a software developer based in Tulsa, Oklahoma. I studied software
-            design and development at Tecsup in Lima, Peru. At Shift Outsourcing,
-            I worked with designers to build responsive pages for Conexo.
+            I’m based in Tulsa, Oklahoma, and looking for a junior software
+            or full-stack developer role. I build web applications with C#,
+            ASP.NET Core, SQL Server and React.
           </p>
           <p className="mt-4 max-w-prose leading-relaxed text-muted">
             At TIVIT, I built API endpoints for Volumetry, connected them to
-            the interface and deployed updates through IIS. I’m looking for
-            a junior software or full-stack role.
+            the interface and maintained the SQL Server database. At Shift
+            Outsourcing, I turned desktop and mobile designs into responsive
+            pages for Conexo.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -111,6 +123,9 @@ export default function HomePage() {
             </Link>
             <Link href="/projects" className="py-3 underline underline-offset-4">
               Explore projects
+            </Link>
+            <Link href="/contact" className="py-3 text-focus underline underline-offset-4">
+              Contact me about a role
             </Link>
             <SocialLinks />
           </div>

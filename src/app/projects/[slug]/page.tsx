@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/config/search";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,7 +16,7 @@ async function getProject(params: Promise<{ slug: string }>) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const project = await getProject(params);
-  return { title: project.title, description: project.overview };
+  return pageMetadata(`/projects/${project.slug}`, project.title, project.overview);
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -47,6 +48,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           )}
         </section>
       ))}
+      <Link href="/contact" className="inline-flex min-h-12 items-center text-focus underline underline-offset-4">
+        Discuss a role with me
+      </Link>
     </article>
   );
 }

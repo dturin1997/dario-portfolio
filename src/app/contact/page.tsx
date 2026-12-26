@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/config/search";
 import { Globe, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -6,10 +7,11 @@ import { siteConfig } from "@/config/site";
 import { contactConfig } from "./config";
 import { ContactForm } from "./ContactForm";
 
-export const metadata = {
-  title: "Contact Info",
-  description: "Contact Dario Turin about junior software and full-stack development roles in English or Spanish.",
-};
+export const metadata = pageMetadata(
+  "/contact",
+  "Contact",
+  "Discuss junior software and full-stack roles with Dario Turin in Tulsa, Oklahoma. Send a message in English or Spanish.",
+);
 
 function ContactLink({ icon: Icon, label, href, value }: {
   icon: LucideIcon;
