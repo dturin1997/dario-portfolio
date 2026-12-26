@@ -1,15 +1,17 @@
-export const categories = ["Database", "Backend", "Frontend", "Full stack"] as const;
+import { categories } from "./categories";
+import { inventory } from "./inventory";
 
 export type Project = {
   slug: string;
   title: string;
   category: (typeof categories)[number];
-  status: "In progress" | "Completed" | "Demo available";
+  status: "Design study" | "In progress" | "Completed" | "Demo available";
   technologies: string[];
   overview: string;
   repository?: string;
   repositoryLabel?: string;
   demo?: string;
+  screenshot?: { src: string; width: number; height: number; alt: string };
   sections: {
     title: string;
     description: string;
@@ -20,6 +22,7 @@ export type Project = {
 
 export const instaverse = {
   slug: "instaverse",
+  screenshot: { src: "/projects/instaverse.webp", width: 1280, height: 466, alt: "Instaverse welcome page with a Join Instaverse button and a landscape illustration" },
   title: "Instaverse",
   category: "Full stack",
   status: "Demo available",
@@ -29,6 +32,10 @@ export const instaverse = {
   repository: "https://github.com/dturin1997/instaverse-client",
   repositoryLabel: "View frontend on GitHub",
   sections: [
+    {
+      title: "Try the feed",
+      description: "Open the demo and browse the latest stories without signing in. Compare the desktop feed with the single-column phone layout. The main design challenge is keeping an unfinished post intact when the viewport changes.",
+    },
     {
       title: "Sharing a photo",
       description: "Anyone can browse the feed. After signing in, people can upload a photo, add a caption and tags, and like stories. Only the author can edit or delete a story.",
@@ -50,13 +57,22 @@ export const instaverse = {
 
 export const bestOnlineShop = {
   slug: "best-online-shop",
+  screenshot: { src: "/projects/shop.webp", width: 1280, height: 800, alt: "Best Online Shop storefront with product search, a featured item and category cards" },
   title: "Best Online Shop",
   category: "Full stack",
   status: "Demo available",
   technologies: ["MongoDB", "Express.js", "React", "Node.js"],
-  overview: "A full-stack e-commerce application built with the MERN stack.",
+  overview: "A full-stack storefront where shoppers can search for products, browse categories and open their cart.",
   demo: "https://mern.djturin.dev/",
   sections: [
+    {
+      title: "Finding a product",
+      description: "Shoppers who know the item can search by name and narrow the search by category. People exploring the catalog can start with a category card instead. Both paths keep the cart within reach in the header.",
+    },
+    {
+      title: "Try the storefront",
+      description: "Open the demo and compare a category card with a search from the header. Open a product, check its details, then return to the catalog. The storefront uses demonstration content.",
+    },
     {
       title: "Architecture",
       description: "React renders the storefront. Express.js handles requests on a Node.js server, and MongoDB stores the shop’s data as documents.",
@@ -67,6 +83,7 @@ export const bestOnlineShop = {
 export const projects: Project[] = [
   instaverse,
   bestOnlineShop,
+  inventory,
   {
     slug: "portfolio",
     title: "Developer portfolio",

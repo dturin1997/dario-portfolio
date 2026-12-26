@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Copyright from "@/components/layout/Copyright";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 
@@ -21,7 +22,7 @@ export function Footer() {
         <Copyright />
 
         <p className="mt-1">
-          Portfolio under development.
+          <Link className="inline-block py-2 underline" lang="es" hrefLang="es" href="/es">Español</Link> · <Link className="inline-block py-2 underline" href="/">English</Link>
         </p>
       </div>
 

@@ -29,7 +29,7 @@ test("filter and read a case study on a narrow phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/projects");
   await page.getByRole("button", { name: "Database" }).click();
-  await expect(page.getByRole("status")).toHaveText(/No projects/);
+  await expect(page.getByRole("link", { name: "Inventory reservations" })).toBeVisible();
   await page.getByRole("button", { name: "Frontend" }).click();
   await page.getByRole("link", { name: "Developer portfolio" }).click();
   await expect(page).toHaveURL("/projects/portfolio");

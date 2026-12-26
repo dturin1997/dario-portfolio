@@ -5,16 +5,16 @@ import { ProjectList } from "./ProjectList";
 
 export const metadata = pageMetadata(
   "/projects",
-  "Full-Stack Projects",
-  "Try Instaverse and Best Online Shop. See how Dario Turin built a photo feed and an online storefront with React, Node.js, Express and MongoDB.",
+  "Full-Stack and Database Projects",
+  "Explore Dario Turin’s React and Node.js demos, then try an interactive inventory reservation study with Oracle SQL and PL/SQL.",
 );
 
 export default function ProjectsPage() {
   return (
     <section className="space-y-8">
       <SectionHeading eyebrow="Selected work" title="Projects" />
-      <ProjectList items={projects.map(({ slug, title, category, status, overview, technologies, demo }) => (
-        { slug, title, category, status, overview, technologies, demo }
+      <ProjectList items={projects.map(({ slug, title, category, status, overview, technologies, demo, screenshot }) => (
+        { slug, title, category, status, overview, technologies, demo, screenshot }
       ))} />
     </section>
   );

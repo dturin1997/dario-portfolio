@@ -1,3 +1,4 @@
+import { ReservationDemo } from "../ReservationDemo";
 import { pageMetadata } from "@/config/search";
 import Image from "next/image";
 import Link from "next/link";
@@ -33,6 +34,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {project.repository && <a className="underline" href={project.repository}>{project.repositoryLabel ?? "View source on GitHub"}</a>}
         {project.demo && <a className="underline" href={project.demo}>View demo</a>}
       </div>
+      {project.screenshot && (
+        <a className="block" href={project.screenshot.src}>
+          <Image {...project.screenshot} alt={project.screenshot.alt} loading="eager" fetchPriority="high"
+            sizes="(max-width: 820px) 92vw, 768px" className="h-auto w-full rounded-xl" />
+          <span className="mt-2 block text-sm text-focus underline">Open full screenshot</span>
+        </a>
+      )}
+      {project.slug === "inventory-reservations" && <ReservationDemo />}
       {project.sections.map(({ title, description, diagram, example }) => (
         <section key={title} className="space-y-3">
           <h2 className="text-3xl">{title}</h2>
@@ -41,7 +50,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {example && (
             <figure>
               <figcaption className="mb-2">{example.language}</figcaption>
-              <pre tabIndex={0} className="overflow-auto rounded-xl bg-surface p-4">
+              <pre tabIndex={0} className="max-w-full overflow-auto rounded-xl bg-surface p-4 text-sm">
                 <code>{example.code}</code>
               </pre>
             </figure>

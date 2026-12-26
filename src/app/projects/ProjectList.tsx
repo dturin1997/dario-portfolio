@@ -4,7 +4,9 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { GlassCard } from "@/components/ui/GlassCard";
-import { categories, type Project } from "./catalog";
+import Image from "next/image";
+import { categories } from "./categories";
+import type { Project } from "./catalog";
 
 type Summary = Omit<Project, "sections">;
 
@@ -18,6 +20,11 @@ function ProjectCard({ project }: { project: Summary }) {
             {project.title}
           </Link>
         </h2>
+        {project.screenshot && (
+          <Image {...project.screenshot} alt={project.screenshot.alt}
+            sizes="(min-width: 1280px) 32vw, (min-width: 1024px) 65vw, 94vw"
+            className="aspect-[3/1] w-full rounded-xl object-cover object-top" />
+        )}
         <p className="text-muted">{project.overview}</p>
         <ul className="flex flex-wrap gap-2" aria-label="Technologies">
           {project.technologies.map(tech => (

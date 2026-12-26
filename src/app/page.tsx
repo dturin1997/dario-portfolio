@@ -78,6 +78,7 @@ export default function HomePage() {
             alt="Portrait of Dario Turin"
             sizes="(min-width: 1440px) 320px, (min-width: 1024px) 23vw, (min-width: 680px) 176px, 26vw"
             loading="eager"
+            fetchPriority="high"
             className="h-auto w-full rounded-full"
           />
         </div>
@@ -127,6 +128,7 @@ export default function HomePage() {
             <Link href="/contact" className="py-3 text-focus underline underline-offset-4">
               Contact me about a role
             </Link>
+            <Link href="/es" lang="es" hrefLang="es" className="py-3 underline underline-offset-4">Español</Link>
             <SocialLinks />
           </div>
         </div>

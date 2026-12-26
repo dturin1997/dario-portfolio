@@ -1,15 +1,13 @@
 "use client";
 
 import { useId } from "react";
-import Link from "next/link";
+import { usePortfolioNavigation } from "@/components/navigation/usePortfolioNavigation";
 import {
-  usePathname,
   useRouter,
 } from "next/navigation";
 
 import { CodeXml } from "lucide-react";
 
-import { navigationItems } from "@/config/navigation";
 
 import { navigationIcons } from "../navigation-icons";
 
@@ -43,7 +41,7 @@ interface SemiWheelProps {
 export function SemiWheel({
   orientation = "desktop",
 }: SemiWheelProps) {
-  const pathname = usePathname();
+  const { items: navigationItems, active: activeIndex, es, SectionLink } = usePortfolioNavigation();
   
   const router = useRouter();
 
@@ -63,18 +61,6 @@ export function SemiWheel({
     labelFontSize,
     hubIconSize,
   } = WHEEL_CONFIG;
-
-  /**
-   * Determine the active navigation section
-   * from the current application route.
-   */
-  const activeIndex = navigationItems.findIndex(
-    (item) =>
-      item.href === "/"
-        ? pathname === "/"
-        : pathname === item.href ||
-          pathname.startsWith(`${item.href}/`),
-  );
 
   /**
    * Derive the wheel rotation from the active section.
@@ -111,7 +97,8 @@ export function SemiWheel({
           return;
         }
 
-        router.push(targetItem.href);
+        if (es) window.location.hash = targetItem.href;
+        else router.push(targetItem.href);
       }
 
   const {
@@ -147,14 +134,15 @@ export function SemiWheel({
   return (
     <nav
       className={`${styles.wheel} ${styles[orientation]}`}
-      aria-label="Primary navigation"
+      lang={es ? "es" : "en"}
+      aria-label={es ? "Navegación principal" : "Primary navigation"}
     >
       <div className={styles.glassBackdrop} aria-hidden="true" />
       <svg
         className={styles.svg}
         viewBox={layout.viewBox}
         xmlns="http://www.w3.org/2000/svg"
-        aria-label="Semi-wheel navigation"
+        aria-label={es ? "Navegación circular" : "Semi-wheel navigation"}
         data-rotation={visualRotation}
         data-gesture-phase={phase}
         onDragStart={(event) => event.preventDefault()}
@@ -327,7 +315,7 @@ export function SemiWheel({
              * throughout wheel rotation.
              */
             return (
-              <Link
+              <SectionLink
                 key={item.id}
                 href={item.href}
                 onKeyDown={(event) => {
@@ -351,7 +339,7 @@ export function SemiWheel({
                 data-sector-instance="interactive"
               >
                 {sectorContent}
-              </Link>
+              </SectionLink>
             );
           })}
         </g>

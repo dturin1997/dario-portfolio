@@ -1,18 +1,18 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePortfolioNavigation } from "@/components/navigation/usePortfolioNavigation";
 
-import { navigationItems } from "@/config/navigation";
+
 
 import { navigationIcons } from "./navigation-icons";
 
 export function TemporaryNavigation() {
-  const pathname = usePathname();
+  const { items: navigationItems, active, es, SectionLink } = usePortfolioNavigation();
 
   return (
     <nav
-      aria-label="Primary navigation"
+      lang={es ? "es" : "en"}
+      aria-label={es ? "Navegación principal" : "Primary navigation"}
       className="
         temporary-navigation
         glass-surface
@@ -29,18 +29,14 @@ export function TemporaryNavigation() {
           lg:gap-2
         "
       >
-        {navigationItems.map((item) => {
+        {navigationItems.map((item, index) => {
           const Icon = navigationIcons[item.id];
 
-          const isActive =
-            item.href === "/"
-              ? pathname === "/"
-              : pathname === item.href ||
-                pathname.startsWith(`${item.href}/`);
+          const isActive = active === index;
 
           return (
             <li key={item.id} className="min-w-0">
-              <Link
+              <SectionLink
                 href={item.href}
                 aria-current={
                   isActive ? "page" : undefined
@@ -97,7 +93,7 @@ export function TemporaryNavigation() {
                 <span className="temporary-navigation-label">
                   {item.label}
                 </span>             
-              </Link>
+              </SectionLink>
             </li>
           );
         })}
