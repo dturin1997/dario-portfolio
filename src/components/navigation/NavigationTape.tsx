@@ -1,24 +1,23 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePortfolioNavigation } from "@/components/navigation/usePortfolioNavigation";
+import { useRouter } from "next/navigation";
 import { useLayoutEffect, useRef, type PointerEvent } from "react";
-import { navigationItems } from "@/config/navigation";
+
 import { navigationIcons } from "./navigation-icons";
 import { wrapIndex } from "./semi-wheel/semi-wheel.rotation";
 import styles from "./NavigationTape.module.css";
 
-const count = navigationItems.length;
+import { navigationItems as sections } from "@/config/navigation";
+
+const count = sections.length;
 const wrap = (index: number) => wrapIndex(index, count);
 
 type Drag = { id: number; start: number; width: number; moved: boolean };
 
 export function NavigationTape() {
-  const pathname = usePathname();
+  const { items: navigationItems, active: current, es, SectionLink } = usePortfolioNavigation();
   const router = useRouter();
-  const current = navigationItems.findIndex(({ href }) =>
-    pathname === href || pathname.startsWith(href + "/")
-  );
   const active = Math.max(0, current);
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
@@ -97,7 +96,8 @@ export function NavigationTape() {
     if (target === active) snap(shift);
     else {
       pending.current = shift;
-      router.push(navigationItems[target].href);
+      if (es) window.location.hash = navigationItems[target].href;
+      else router.push(navigationItems[target].href);
     }
   }
 
@@ -106,7 +106,8 @@ export function NavigationTape() {
   const items = navigationItems.map((_, slot) => navigationItems[wrap(active + slot - 1)]);
   return (
     <nav
-      aria-label="Primary navigation"
+      lang={es ? "es" : "en"}
+      aria-label={es ? "Navegación principal" : "Primary navigation"}
       className={styles.tape}
       onPointerDown={start}
       onPointerMove={move}
@@ -133,7 +134,7 @@ export function NavigationTape() {
               const content = <><Icon aria-hidden="true" size={21} />{item.label}</>;
               if (copy) return <span key={item.id}>{content}</span>;
               return (
-                <Link
+                <SectionLink
                   key={item.id}
                   href={item.href}
                   draggable={false}
@@ -147,7 +148,7 @@ export function NavigationTape() {
                   }}
                 >
                   {content}
-                </Link>
+                </SectionLink>
               );
             })}
           </div>

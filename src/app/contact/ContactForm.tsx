@@ -1,6 +1,6 @@
 "use client";
 
-import { siteConfig } from "@/config/site";
+import { labels } from "./labels";
 import Script from "next/script";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
@@ -14,9 +14,8 @@ function widget() {
   return (window as Window & { turnstile?: Turnstile }).turnstile;
 }
 
-const unavailable = "Verification unavailable. Reload the page or use a profile link.";
-
-export function ContactForm({ siteKey }: { siteKey?: string }) {
+export function ContactForm({ siteKey, language = "en" }: { siteKey?: string; language?: keyof typeof labels }) {
+  const copy = labels[language];
   const container = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -31,14 +30,15 @@ export function ContactForm({ siteKey }: { siteKey?: string }) {
       action: "contact",
       size: "compact",
       theme: "dark",
-      "error-callback": () => setStatus(unavailable),
+      language,
+      "error-callback": () => setStatus(copy.unavailable),
     });
     widgetId.current = id;
     return () => {
       api.remove(id);
       widgetId.current = null;
     };
-  }, [ready, siteKey]);
+  }, [ready, siteKey, language, copy]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -47,11 +47,11 @@ export function ContactForm({ siteKey }: { siteKey?: string }) {
     const data = new FormData(form);
     if (!siteKey) return;
     if (!data.get("cf-turnstile-response")) {
-      setStatus("Complete the verification before sending.");
+      setStatus(copy.verify);
       return;
     }
     setPending(true);
-    setStatus("Sending…");
+    setStatus(copy.sending);
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -60,16 +60,16 @@ export function ContactForm({ siteKey }: { siteKey?: string }) {
       });
       if (response.status === 202) {
         form.reset();
-        setStatus("Message accepted for delivery.");
+        setStatus(copy.success);
       } else if (response.status === 400) {
-        setStatus("Check your email and fill in all fields with more than spaces.");
+        setStatus(copy.invalid);
       } else {
         setStatus(response.status === 403
-          ? "Verification failed. Wait for a new check to finish, then send again. Your message is still here."
-          : `Unable to send. Try again later or email ${siteConfig.email} directly.`);
+          ? copy.failed
+          : copy.error);
       }
     } catch {
-      setStatus("Could not confirm delivery. Check your connection.");
+      setStatus(copy.network);
     } finally {
       setPending(false);
       if (widgetId.current !== null) widget()?.reset(widgetId.current);
@@ -77,24 +77,24 @@ export function ContactForm({ siteKey }: { siteKey?: string }) {
   }
 
   return (
-    <form method="post" onSubmit={submit} aria-label="Send a message" className="space-y-4">
+    <form method="post" onSubmit={submit} aria-label={copy.heading} className="space-y-4">
       {siteKey && (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
           onReady={() => setReady(true)}
-          onError={() => setStatus(unavailable)}
+          onError={() => setStatus(copy.unavailable)}
         />
       )}
-      <h2 className="text-2xl">Send a message</h2>
+      <h2 className="text-2xl">{copy.heading}</h2>
       {!siteKey && (
         <p className="text-sm text-muted">
-          Message delivery is temporarily unavailable. You can email me at {siteConfig.email}.
+          {copy.disabled}
         </p>
       )}
       <fieldset disabled={pending || !siteKey} className="min-w-0 space-y-4">
-        {["name", "email", "subject"].map(name => (
+        {(["name", "email", "subject"] as const).map(name => (
           <label key={name} className="block">
-            {name[0].toUpperCase() + name.slice(1)}
+            {copy[name]}
             <input
               required name={name} type={name === "email" ? "email" : "text"}
               autoComplete={name === "subject" ? "off" : name}
@@ -104,14 +104,14 @@ export function ContactForm({ siteKey }: { siteKey?: string }) {
           </label>
         ))}
         <label className="block">
-          Message
+          {copy.message}
           <textarea required name="message" maxLength={4000} rows={5}
             className="mt-2 block w-full rounded-lg border border-muted bg-background p-3" />
         </label>
       </fieldset>
       {siteKey && <div ref={container} />}
       <button type="submit" disabled={pending || !siteKey} className="min-h-12 rounded-lg bg-accent-active px-6 disabled:cursor-not-allowed">
-        {pending ? "Sending…" : "Send message"}
+        {pending ? copy.sending : copy.send}
       </button>
       <p role="status">{status}</p>
     </form>
