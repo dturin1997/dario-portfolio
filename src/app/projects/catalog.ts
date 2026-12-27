@@ -103,7 +103,7 @@ export const projects: Project[] = [
       },
       {
         title: "Gesture handling",
-        description: "The desktop wheel tracks the angle of a drag across four 45° sectors. On mobile, swipe inward from near either edge. Release to snap to the nearest section, or select a link directly.",
+        description: "The desktop wheel tracks the angle of a drag across four 45° sectors. On mobile, swipe horizontally across the page. Release to snap to the nearest section, or select a link directly.",
       },
       {
         title: "Verification",

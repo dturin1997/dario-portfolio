@@ -56,24 +56,32 @@ test("portrait, landscape and wide screens fit", async ({ page }) => {
   }
 });
 
-test("inset touch drags navigate both ways and leave the Safari edge alone", async ({ page, browserName }) => {
+test("center and inset touch drags navigate both ways and leave the Safari edge alone", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "CDP provides native touch sequences");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/", { waitUntil: "networkidle" });
   const session = await page.context().newCDPSession(page);
-  async function drag(start: number, dx: number) {
+  async function drag(start: number, dx: number, y = 125, dy = 0) {
     for (let i = 0; i <= 8; i++) {
       await session.send("Input.dispatchTouchEvent", {
         type: i ? "touchMove" : "touchStart",
-        touchPoints: [{ x: start + dx * i / 8, y: 125 }],
+        touchPoints: [{ x: start + dx * i / 8, y: y + dy * i / 8 }],
       });
     }
     await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   }
+  await drag(195, -150, 422);
+  await expect(page).toHaveURL("/resume");
+  // The résumé contact link occupies the exact center. Start just above it.
+  await drag(195, 150, 390);
+  await expect(page).toHaveURL("/");
   await drag(8, 160);
   await expect(page.locator(".route-preview > *")).toHaveCount(0);
   await drag(350, -160);
   await expect(page).toHaveURL("/resume");
   await drag(40, 160);
+  await expect(page).toHaveURL("/");
+  await drag(195, 12, 422, -180);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
   await expect(page).toHaveURL("/");
 });

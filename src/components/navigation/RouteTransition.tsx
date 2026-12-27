@@ -150,11 +150,11 @@ export function RouteTransition({ children }: { children: ReactNode }) {
           event.target.closest(interactive) || !event.target.closest(".app-shell")) return;
       if (event.pointerType !== "mouse") {
         const edge = Math.min(event.clientX, innerWidth - event.clientX);
-        if (edge < 24 || edge > 68 || visualViewport?.scale !== 1) return;
+        if (edge < 24 || (window.visualViewport?.scale ?? 1) !== 1) return;
       } else if (Array.from(event.target.childNodes).some(node =>
         node.nodeType === Node.TEXT_NODE && node.textContent?.trim())) return;
       // Keep the browser from selecting text as a drag crosses a paragraph.
-      // Drags beginning on text or controls never reach this point.
+      // Mouse drags beginning on text or controls never reach this point.
       if (event.pointerType === "mouse" && event.cancelable) event.preventDefault();
       pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, moving: false };
     }, { signal });
