@@ -23,7 +23,9 @@ test("near-edge card swipes navigate both ways and title taps still open the pro
     await expect(page).toHaveURL(destination);
     await page.goBack();
     await expect(page).toHaveURL("/projects");
+    await expect(title).toBeVisible();
   }
+  await title.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
   await title.tap();
   await expect(page).toHaveURL(href!);
 });

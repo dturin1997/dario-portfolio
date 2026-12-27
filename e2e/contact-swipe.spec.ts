@@ -25,9 +25,11 @@ test("contact links and form fields accept repeated horizontal swipes", async ({
 
   await page.goBack();
   await expect(page).toHaveURL("/contact");
+  await expect(page.locator("form")).toBeVisible();
   // Exercise an editable field without configuring or submitting email.
   await page.locator("fieldset").evaluate(field => field.removeAttribute("disabled"));
   const input = page.locator('input[name="name"]');
+  await input.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
   await input.tap();
   await expect(input).toBeFocused();
   await input.fill("Unsent draft");
@@ -55,6 +57,7 @@ test("a contact label supports both horizontal swipes and taps", async ({ page }
   await expect(page).toHaveURL("/");
   await page.goBack();
   await expect(page).toHaveURL("/contact");
+  await expect(page.locator("form")).toBeVisible();
   await page.locator("fieldset").evaluate(field => field.removeAttribute("disabled"));
   await label.tap({ position: { x: 16, y: 10 } });
   await expect(label.locator("input")).toBeFocused();
