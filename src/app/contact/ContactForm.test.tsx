@@ -50,6 +50,6 @@ test("preserves the draft on delivery failure and clears it on acceptance", asyn
 test("shows the contact address without launching a mail app when unconfigured", () => {
   const view = render(<ContactForm />);
   expect(view.getByRole("button", { name: "Send message" }).hasAttribute("disabled")).toBe(true);
-  expect(view.getByText(/dj\.turin@hotmail\.com/)).toBeTruthy();
+  expect(view.getByText(/dario@djturin\.dev/)).toBeTruthy();
   expect(view.queryByRole("link")).toBeNull();
 });
