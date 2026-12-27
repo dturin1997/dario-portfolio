@@ -14,7 +14,7 @@ const summaries: Record<string, string> = {
   instaverse: "Aplicación para compartir fotos, añadir etiquetas y explorar publicaciones. El formulario conserva el borrador al girar el teléfono.",
   "best-online-shop": "Tienda en línea con búsqueda de productos, navegación por categorías y carrito de compras.",
   "inventory-reservations": "Ejercicio de diseño en Oracle SQL y PL/SQL. Simula dos pedidos que compiten por las últimas unidades de un producto.",
-  portfolio: "Portafolio con una rueda de navegación en escritorio y una barra inferior de desplazamiento circular en móviles.",
+  portfolio: "Portafolio con una rueda de navegación en escritorio y un menú en la cabecera en móviles.",
 };
 
 export default function SpanishPortfolio() {

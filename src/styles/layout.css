@@ -24,32 +24,16 @@
   padding-block: clamp(2rem, 5vw, 4rem);
 }
 
-/* Mobile navigation */
-
 .app-navigation-region {
-  position: fixed;
-
-  right: 0;
-  bottom: 0;
-  left: 0;
-
-  z-index: 40;
-
-  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-
-  background: rgb(21 19 24 / 90%);
-
-  backdrop-filter: blur(20px);
+  display: none;
 }
 
-/* Keep scroll targets and the end of the page above fixed navigation. */
 html {
-  --navigation-clearance: calc(5.5rem + env(safe-area-inset-bottom));
-  scroll-padding-block: 1rem var(--navigation-clearance);
+  scroll-padding-block: 1rem;
 }
 
 .app-footer-region {
-  padding-bottom: var(--navigation-clearance);
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 /* Desktop layout */
@@ -63,30 +47,12 @@ html {
   }
 
   .app-navigation-region {
+    display: block;
     position: sticky;
-
     top: 2rem;
-    right: auto;
-    bottom: auto;
-    left: auto;
-
     align-self: start;
-
     z-index: 10;
-
-    padding: 3rem 0 0;
-
-    background: transparent;
-
-    backdrop-filter: none;
-  }
-
-  html {
-    scroll-padding-bottom: 1rem;
-  }
-
-  .app-footer-region {
-    padding-bottom: 0;
+    padding-top: 3rem;
   }
 }
 
@@ -110,10 +76,6 @@ html {
 
   .app-main-content {
     padding-block: 1.25rem;
-  }
-
-  html {
-    --navigation-clearance: calc(5rem + env(safe-area-inset-bottom));
   }
 }
 
@@ -140,17 +102,13 @@ html {
   }
 }
 
-/* Mobile ribbon, desktop wheel and short desktop fallback */
+/* Desktop wheel and short desktop fallback */
 .semi-wheel-desktop-preview,
 .navigation-fallback {
   display: none;
 }
 
 @media (min-width: 1024px) {
-  .mobile-navigation {
-    display: none;
-  }
-
   .navigation-fallback {
     display: block;
   }
@@ -211,11 +169,5 @@ html {
 @media (max-width: 639px) {
   .app-header > a {
     flex: 1;
-  }
-}
-
-@supports (-webkit-touch-callout: none) {
-  .app-navigation-region {
-    backdrop-filter: none;
   }
 }

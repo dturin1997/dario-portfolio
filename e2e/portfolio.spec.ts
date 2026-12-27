@@ -11,12 +11,21 @@ const routes = [
 const nav = (page: Page) => page.getByRole("navigation", { name: "Primary navigation" });
 const wheel = (page: Page) => nav(page).locator("svg[data-rotation]");
 
+const menu = (page: Page) => page.getByRole("button", { name: "Menu", exact: true });
+
+async function openNavigation(page: Page) {
+  if (page.viewportSize()!.width < 1024) await menu(page).click();
+}
+
 async function checkRoute(page: Page, index: number) {
   const [path, heading] = routes[index];
   await expect(page).toHaveURL(path);
   await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+  await openNavigation(page);
   await expect(nav(page).locator('[aria-current="page"]')).toHaveAttribute("href", path);
-  if (await wheel(page).isVisible()) {
+  if (await page.getByRole("dialog").isVisible()) {
+    await page.keyboard.press("Escape");
+  } else {
     await expect(wheel(page)).toHaveAttribute("data-rotation", String(-45 * index));
   }
 }
@@ -30,7 +39,7 @@ routes.forEach(([path], index) => {
     expect((await page.goto(path))?.ok()).toBe(true);
     await checkRoute(page, index);
     await checkWidth(page);
-    await expect(nav(page)).toBeInViewport({ ratio: 0.99 });
+    await expect(isMobile ? menu(page) : nav(page)).toBeInViewport({ ratio: 0.99 });
     if (isMobile) await expect(wheel(page)).toBeHidden();
     else await expect(wheel(page)).toHaveAttribute("viewBox", "0 0 260 520");
   });
@@ -50,6 +59,7 @@ routes.forEach(([path], index) => {
 
 test("click or tap updates navigation through back and forward", async ({ page, hasTouch }) => {
   await page.goto("/");
+  await openNavigation(page);
   const projects = nav(page).locator('a[href="/projects"]');
   if (hasTouch) await projects.tap();
   else await projects.click();
@@ -62,6 +72,7 @@ test("click or tap updates navigation through back and forward", async ({ page, 
 
 test("Tab and Enter activate a section", async ({ page }) => {
   await page.goto("/");
+  await openNavigation(page);
   await nav(page).locator('a[href="/"]').focus();
   await page.keyboard.press("Tab");
   await expect(nav(page).locator('a[href="/resume"]')).toBeFocused();
@@ -71,7 +82,7 @@ test("Tab and Enter activate a section", async ({ page }) => {
 
 test("drag moves continuously and snaps to the nearest section", async ({ page, isMobile, browserName }) => {
   await page.goto("/");
-  const svg = isMobile ? nav(page) : wheel(page);
+  const svg = isMobile ? page.locator("main") : wheel(page);
   await expect(svg).toBeVisible();
   const box = await svg.boundingBox();
   if (!box) throw new Error("Missing navigation bounds");
@@ -82,11 +93,11 @@ test("drag moves continuously and snaps to the nearest section", async ({ page, 
   const touch = isMobile && browserName === "chromium"
     ? await page.context().newCDPSession(page)
     : null;
-  // Drag horizontally on the mobile ribbon or along the arc of the desktop wheel.
+  // Begin inside the edge band, clear of the system gesture area.
   for (let delta = 0; delta <= 36; delta += 3) {
     const angle = (22.5 - delta) * Math.PI / 180;
     const point = isMobile
-      ? { x: box.x + box.width * (0.625 - delta / 180), y: box.y + box.height / 2 }
+      ? { x: page.viewportSize()!.width - 40 - delta * 5, y: box.y + 10 }
       : { x: x + radius * Math.cos(angle), y: y + radius * Math.sin(angle) };
     if (touch) {
       await touch.send("Input.dispatchTouchEvent", {
@@ -99,8 +110,7 @@ test("drag moves continuously and snaps to the nearest section", async ({ page, 
     }
   }
   if (isMobile) {
-    const active = await svg.locator('a[aria-current="page"]').boundingBox();
-    expect(active!.x).toBeLessThan(box.width / 8);
+    await expect(page.locator(".route-preview > div")).toContainText("TIVIT");
   } else {
     await expect(svg).toHaveAttribute("data-gesture-phase", "dragging");
     const rotation = Number(await svg.getAttribute("data-rotation"));
@@ -117,6 +127,8 @@ test("compact layouts retain all navigation links", async ({ page, isMobile }) =
   await page.setViewportSize(isMobile ? { width: 320, height: 568 } : { width: 844, height: 390 });
   await page.goto("/");
   await expect(wheel(page)).toBeHidden();
+  await expect(page.locator(".app-navigation-region")).toBeHidden();
+  await openNavigation(page);
   await expect(nav(page).getByRole("link")).toHaveCount(4);
   for (const [path] of routes) {
     await expect(nav(page).locator(`a[href="${path}"]`)).toBeInViewport();

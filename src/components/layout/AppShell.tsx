@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-import { NavigationTape } from "@/components/navigation/NavigationTape";
 import { TemporaryNavigation } from
   "@/components/navigation/TemporaryNavigation";
 
@@ -29,10 +28,6 @@ export function AppShell({
         <div className="app-navigation-region">
           <div className="semi-wheel-desktop-preview">
             <SemiWheel orientation="desktop" />
-          </div>
-
-          <div className="mobile-navigation">
-            <NavigationTape />
           </div>
 
           <div className="navigation-fallback">

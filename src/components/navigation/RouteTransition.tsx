@@ -7,7 +7,7 @@ import { wrapIndex } from "./semi-wheel/semi-wheel.rotation";
 
 type Motion = { position: number; release: boolean };
 
-// Wheel degrees, ribbon slots and screen distances all become signed sections.
+// Wheel degrees and screen distances all become signed sections.
 export function previewSection(position: number, release = false) {
   window.dispatchEvent(new CustomEvent<Motion>("portfolio-motion", {
     detail: { position, release },
