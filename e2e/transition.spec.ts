@@ -38,6 +38,13 @@ test("glass menu traps focus, dismisses and selects a section", async ({ page })
   await button.click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
+  const close = dialog.getByRole("button", { name: "Close" });
+  const bounds = (await close.boundingBox())!;
+  const firstLink = (await dialog.getByRole("link").first().boundingBox())!;
+  expect(firstLink.y - bounds.y - bounds.height).toBeGreaterThanOrEqual(10);
+  expect(bounds.height).toBe(bounds.width);
+  expect(await close.evaluate(el => parseFloat(getComputedStyle(el).borderRadius)))
+    .toBeGreaterThanOrEqual(bounds.width / 2);
   expect((await new AxeBuilder({ page }).include("dialog").analyze()).violations).toEqual([]);
   await page.keyboard.press("Escape");
   await expect(button).toBeFocused();

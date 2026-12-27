@@ -18,7 +18,7 @@ export function MobileMenu() {
       <dialog ref={panel} aria-label={label} className="glass-surface mobile-menu"
         onClick={event => { if (event.target === event.currentTarget) panel.current?.close(); }}>
         <nav className="p-3" aria-label={es ? "Navegación principal" : "Primary navigation"}>
-          <button className="ml-auto grid size-11 place-items-center" aria-label={es ? "Cerrar" : "Close"}
+          <button className="mb-3 ml-auto grid size-11 place-items-center rounded-full border-2 border-focus" aria-label={es ? "Cerrar" : "Close"}
             onClick={() => panel.current?.close()}><X aria-hidden /></button>
           {items.map((item, index) => {
             const Icon = navigationIcons[item.id];

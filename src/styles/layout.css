@@ -176,3 +176,8 @@ html {
 .app-shell :is(input, textarea):not(:focus) {
   touch-action: pan-y pinch-zoom;
 }
+
+.mobile-menu button:focus-visible {
+  outline: 2px solid transparent;
+  background: var(--accent-active);
+}
