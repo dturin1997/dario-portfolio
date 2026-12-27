@@ -18,8 +18,10 @@ export function Header() {
     >
       <Branding />
 
-      <SocialLinks className="hidden sm:flex" />
-      <MobileMenu />
+      <div className="flex items-center gap-2">
+        <SocialLinks className="hidden sm:flex" />
+        <MobileMenu />
+      </div>
     </header>
   );
 }

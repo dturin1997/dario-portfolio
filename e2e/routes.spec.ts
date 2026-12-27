@@ -107,3 +107,23 @@ test("Instaverse connects About Me, Resume and the full-stack catalog", async ({
   await expect(card.getByRole("link", { name: "Instaverse", exact: true })).toHaveAttribute("href", detail);
   await expect(card.getByRole("link", { name: /View demo/ })).toHaveAttribute("href", demo);
 });
+
+test("header actions share one compact row on tablets and landscape phones", async ({ page }) => {
+  await page.goto("/");
+  const header = page.getByRole("banner");
+  for (const [width, height] of [[768, 1024], [844, 390], [640, 360], [1023, 1366]]) {
+    await page.setViewportSize({ width, height });
+    const actions = [
+      header.getByRole("link", { name: "GitHub profile" }),
+      header.getByRole("link", { name: "LinkedIn profile" }),
+      header.getByRole("button", { name: "Menu" }),
+    ];
+    const [github, linkedin, menu] = await Promise.all(actions.map(async action => {
+      await expect(action).toBeVisible();
+      return (await action.boundingBox())!;
+    }));
+    expect(linkedin.x - github.x - github.width).toBeCloseTo(8);
+    expect(menu.x - linkedin.x - linkedin.width).toBeCloseTo(8);
+    expect(github.y).toBeCloseTo(menu.y);
+  }
+});
