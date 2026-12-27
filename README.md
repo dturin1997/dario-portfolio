@@ -1,38 +1,38 @@
-# Dario Turin’s portfolio
+# Dario Turin · Software & Database Developer
 
-This Next.js portfolio uses a rotating navigation wheel on the left of the desktop layout. Short desktop windows use compact links. On mobile, a full-width ribbon stays at the bottom in portrait and landscape. Swipe left or right to loop through all four sections, or tap a destination directly.
+[Visit the portfolio](https://www.djturin.dev) · [Browser test configuration](playwright.config.ts) · [Test suite](e2e)
 
-## Getting Started
+This Next.js and TypeScript portfolio gives visitors four destinations — About, Résumé, Projects and Contact. The navigation changes with the space available.
 
-First, run the development server:
+- On desktop, rotate the wheel to switch sections.
+- In short desktop windows, compact links keep the destinations visible.
+- On mobile, tap a destination or swipe the bottom ribbon to cycle through sections in either orientation.
 
-```bash
+## Run locally
+
+Use Node.js 24 and npm. Install the locked dependencies from the repository root.
+
+```sh
+git clone https://github.com/dturin1997/dario-portfolio.git
+cd dario-portfolio
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). Stop the development server before building.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verify a change
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run lint
+npm test
+npm run build
+npx playwright install chromium webkit
+npm run test:e2e
+```
 
-## Learn More
+Vitest runs once with `npm test`. For interactive development, use `npm run test:watch`.
 
-To learn more about Next.js, take a look at the following resources:
+Playwright starts the production build on port 3100. Leave that port free and rebuild after source changes. Chromium and WebKit run at 1440 × 900. The mobile projects run `portfolio.spec.ts` at 390 × 844 with touch enabled. Failed runs retain traces.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For a manual check, navigate to Projects, refresh, then use Back and Forward. Confirm that the highlighted destination matches the URL and visible content. Repeat on a physical phone in portrait and landscape.
