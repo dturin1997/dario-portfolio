@@ -33,6 +33,8 @@ export function RouteTransition({ children }: { children: ReactNode }) {
     const { signal } = abort;
     let timer = 0;
     let frame = 0;
+    let returning = false;
+    let suppressTouchClick = false;
     let position = 0;
     let pointer: { id: number; x: number; y: number; moving: boolean } | null = null;
 
@@ -40,6 +42,7 @@ export function RouteTransition({ children }: { children: ReactNode }) {
       clearTimeout(timer);
       cancelAnimationFrame(frame);
       timer = frame = 0;
+      returning = false;
       window.dispatchEvent(new CustomEvent("portfolio-position", { detail: 0 }));
       pointer = null;
       position = 0;
@@ -109,6 +112,7 @@ export function RouteTransition({ children }: { children: ReactNode }) {
     function update(value: number, release: boolean) {
       cancelAnimationFrame(frame);
       frame = 0;
+      returning = release && value === 0;
       if (reduced.matches) {
         if (release) navigate(value);
         else position = value;
@@ -144,10 +148,27 @@ export function RouteTransition({ children }: { children: ReactNode }) {
       update(position, release);
     }, { signal });
 
+    // Suppress a compatibility click only after a horizontal touch drag.
+    // A fresh tap or keyboard activation must still reach the original control.
+    window.addEventListener("click", event => {
+      if (!suppressTouchClick || !event.detail) return;
+      suppressTouchClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, { capture: true, signal });
+
     window.addEventListener("pointerdown", event => {
+      suppressTouchClick = false;
       if (!event.isPrimary || event.button || event.ctrlKey || event.metaKey ||
-          event.altKey || event.shiftKey || timer || frame || !(event.target instanceof Element) ||
-          event.target.closest(interactive) || !event.target.closest(".app-shell")) return;
+          event.altKey || event.shiftKey || timer || (frame && !returning) ||
+          !(event.target instanceof Element) || !event.target.closest(".app-shell")) return;
+
+      // Project links, contact rows and labels cover much of the mobile viewport.
+      // Allow touch drags there while reserving focused editors for text selection.
+      const regionTouch = event.pointerType === "touch" && event.target.closest("[data-swipe-region]");
+      if (regionTouch) {
+        if (event.target.closest("input:focus, textarea:focus, select, [contenteditable]")) return;
+      } else if (event.target.closest(interactive)) return;
       if (event.pointerType !== "mouse") {
         const edge = Math.min(event.clientX, innerWidth - event.clientX);
         if (edge < 24 || (window.visualViewport?.scale ?? 1) !== 1) return;
@@ -156,6 +177,8 @@ export function RouteTransition({ children }: { children: ReactNode }) {
       // Keep the browser from selecting text as a drag crosses a paragraph.
       // Mouse drags beginning on text or controls never reach this point.
       if (event.pointerType === "mouse" && event.cancelable) event.preventDefault();
+      // A short swipe can still be snapping back when the user tries again.
+      if (returning) reset();
       pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, moving: false };
     }, { signal });
 
@@ -170,6 +193,7 @@ export function RouteTransition({ children }: { children: ReactNode }) {
           return;
         }
         pointer.moving = true;
+        suppressTouchClick = event.pointerType === "touch";
         // Keep implicit touch capture on the original element in WebKit.
         if (event.isTrusted && event.pointerType === "mouse") {
           content.setPointerCapture(event.pointerId);

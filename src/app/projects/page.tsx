@@ -11,7 +11,7 @@ export const metadata = pageMetadata(
 
 export default function ProjectsPage() {
   return (
-    <section className="space-y-8">
+    <section data-swipe-region className="space-y-8">
       <SectionHeading eyebrow="Selected work" title="Projects" />
       <ProjectList items={projects.map(({ slug, title, category, status, overview, technologies, demo, screenshot }) => (
         { slug, title, category, status, overview, technologies, demo, screenshot }

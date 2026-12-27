@@ -34,7 +34,7 @@ export default function ContactPage() {
   const siteKey = contactConfig()?.siteKey;
 
   return (
-    <section className="space-y-5 sm:space-y-8">
+    <section data-swipe-region className="space-y-5 sm:space-y-8">
       <SectionHeading
         eyebrow="Contact Info"
         title="Get in touch"
