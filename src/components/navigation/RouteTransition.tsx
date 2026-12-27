@@ -14,7 +14,23 @@ export function previewSection(position: number, release = false) {
   }));
 }
 
-const interactive = "a, button, input, textarea, select, form, summary, label, video, [contenteditable], [role=button], [draggable=true], dialog, nav";
+// Native editing, scrolling and modal controls own their gestures. Ordinary
+// links and buttons can still distinguish a horizontal drag from a tap.
+const nativeGestures = "dialog, nav, video, select, [contenteditable], input:focus, textarea:focus, input[type=range]";
+
+function startsOnText(target: Element, x: number, y: number) {
+  // A paragraph can span the entire card, even after a short line of text.
+  // Reserve the rendered text itself for selection, leaving whitespace draggable.
+  const range = document.createRange();
+  for (const node of target.childNodes) {
+    if (node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) continue;
+    range.selectNodeContents(node);
+    for (const rect of range.getClientRects()) {
+      if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) return true;
+    }
+  }
+  return false;
+}
 
 export function RouteTransition({ children }: { children: ReactNode }) {
   const { active, items, es } = usePortfolioNavigation();
@@ -33,13 +49,16 @@ export function RouteTransition({ children }: { children: ReactNode }) {
     const { signal } = abort;
     let timer = 0;
     let frame = 0;
+    let returning = false;
+    let suppressClick = false;
     let position = 0;
-    let pointer: { id: number; x: number; y: number; moving: boolean } | null = null;
+    let pointer: { id: number; x: number; y: number; moving: boolean; mouse: boolean } | null = null;
 
     function reset() {
       clearTimeout(timer);
       cancelAnimationFrame(frame);
       timer = frame = 0;
+      returning = false;
       window.dispatchEvent(new CustomEvent("portfolio-position", { detail: 0 }));
       pointer = null;
       position = 0;
@@ -109,6 +128,7 @@ export function RouteTransition({ children }: { children: ReactNode }) {
     function update(value: number, release: boolean) {
       cancelAnimationFrame(frame);
       frame = 0;
+      returning = release && value === 0;
       if (reduced.matches) {
         if (release) navigate(value);
         else position = value;
@@ -144,20 +164,48 @@ export function RouteTransition({ children }: { children: ReactNode }) {
       update(position, release);
     }, { signal });
 
+    // Suppress a compatibility click only after a horizontal drag.
+    // A fresh tap or keyboard activation must still reach the original control.
+    window.addEventListener("click", event => {
+      if (!suppressClick || !event.detail) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, { capture: true, signal });
+
     window.addEventListener("pointerdown", event => {
+      suppressClick = false;
       if (!event.isPrimary || event.button || event.ctrlKey || event.metaKey ||
-          event.altKey || event.shiftKey || timer || frame || !(event.target instanceof Element) ||
-          event.target.closest(interactive) || !event.target.closest(".app-shell")) return;
-      if (event.pointerType !== "mouse") {
+          event.altKey || event.shiftKey || timer || (frame && !returning) ||
+          !(event.target instanceof Element) || !event.target.closest(".app-shell")) return;
+
+      const target = event.target;
+      if (target.closest(nativeGestures)) return;
+      const code = target.closest("pre");
+      if (code && code.scrollWidth > code.clientWidth) return;
+
+      if (event.pointerType === "mouse") {
+        if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+          if (target.value) return;
+        } else if (!target.closest("a, button, label, summary, [role=button]") &&
+            startsOnText(target, event.clientX, event.clientY)) return;
+      } else {
         const edge = Math.min(event.clientX, innerWidth - event.clientX);
         if (edge < 24 || (window.visualViewport?.scale ?? 1) !== 1) return;
-      } else if (Array.from(event.target.childNodes).some(node =>
-        node.nodeType === Node.TEXT_NODE && node.textContent?.trim())) return;
-      // Keep the browser from selecting text as a drag crosses a paragraph.
-      // Mouse drags beginning on text or controls never reach this point.
-      if (event.pointerType === "mouse" && event.cancelable) event.preventDefault();
-      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, moving: false };
+      }
+
+      // A short swipe can still be snapping back when the user tries again.
+      if (returning) reset();
+      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, moving: false, mouse: event.pointerType === "mouse" };
     }, { signal });
+
+    // Native link/image dragging would cancel the pointer stream. Leave
+    // clicks and focus untouched until the horizontal intent is known.
+    function preventNativeDrag(event: Event) {
+      if (pointer?.mouse) event.preventDefault();
+    }
+    window.addEventListener("dragstart", preventNativeDrag, { signal });
+    window.addEventListener("selectstart", preventNativeDrag, { signal });
 
     window.addEventListener("pointermove", event => {
       if (!pointer || pointer.id !== event.pointerId) return;
@@ -170,6 +218,7 @@ export function RouteTransition({ children }: { children: ReactNode }) {
           return;
         }
         pointer.moving = true;
+        suppressClick = true;
         // Keep implicit touch capture on the original element in WebKit.
         if (event.isTrusted && event.pointerType === "mouse") {
           content.setPointerCapture(event.pointerId);
@@ -180,9 +229,10 @@ export function RouteTransition({ children }: { children: ReactNode }) {
 
     function finish(event: PointerEvent) {
       if (!pointer || event.pointerId !== pointer.id) return;
-      const moving = pointer.moving;
+      const { moving, mouse } = pointer;
       pointer = null;
-      if (moving) update(event.type === "pointerup" && Math.abs(position) >= 0.35
+      const threshold = mouse ? 0.22 : 0.35;
+      if (moving) update(event.type === "pointerup" && Math.abs(position) >= threshold
         ? Math.sign(position) : 0, true);
     }
     window.addEventListener("pointerup", finish, { signal });
