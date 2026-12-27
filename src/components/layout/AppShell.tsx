@@ -1,9 +1,9 @@
-import { Suspense, type ReactNode } from "react";
+import { RouteTransition } from "@/components/navigation/RouteTransition";
+import type { ReactNode } from "react";
 
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-import { NavigationTape } from "@/components/navigation/NavigationTape";
 import { TemporaryNavigation } from
   "@/components/navigation/TemporaryNavigation";
 
@@ -26,26 +26,13 @@ export function AppShell({
         {/* Shared navigation region */}
 
         <div className="app-navigation-region">
-          <Suspense
-            fallback={
-              <div
-                className="glass-surface min-h-20"
-                aria-hidden="true"
-              />
-            }
-          >
-            <div className="semi-wheel-desktop-preview">
-              <SemiWheel orientation="desktop" />
-            </div>
+          <div className="semi-wheel-desktop-preview">
+            <SemiWheel orientation="desktop" />
+          </div>
 
-            <div className="mobile-navigation">
-              <NavigationTape />
-            </div>
-
-            <div className="navigation-fallback">
-              <TemporaryNavigation />
-            </div>
-          </Suspense>
+          <div className="navigation-fallback">
+            <TemporaryNavigation />
+          </div>
         </div>
 
         {/* Route content */}
@@ -55,7 +42,7 @@ export function AppShell({
           tabIndex={-1}
           className="app-main-content"
         >
-          {children}
+          <RouteTransition>{children}</RouteTransition>
         </main>
       </div>
 

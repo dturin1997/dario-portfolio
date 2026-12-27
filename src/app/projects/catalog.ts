@@ -90,24 +90,24 @@ export const projects: Project[] = [
     category: "Frontend",
     status: "In progress",
     technologies: ["Next.js", "TypeScript", "React", "SVG"],
-    overview: "A responsive portfolio with a rotating wheel on desktop and a full-width bottom navigation ribbon on mobile. Swipe either way to loop through all four sections.",
+    overview: "A responsive portfolio with a rotating wheel on desktop and a menu in the header on mobile. Swipe either way to loop through all four sections.",
     repository: "https://github.com/dturin1997/dario-portfolio",
     sections: [
       {
         title: "Responsive navigation",
-        description: "The desktop wheel sits on the left. On phones, the navigation ribbon stays at the bottom in both portrait and landscape. Swipe past Contact Info to reach About Me, or swipe back to go the other way.",
+        description: "The desktop wheel sits on the left. On phones, the menu opens from the header in both portrait and landscape. Swipe past Contact Info to reach About Me, or swipe back to go the other way.",
       },
       {
         title: "Architecture",
-        description: "The shared Next.js layout keeps navigation in place as you change pages. Both the desktop wheel and the mobile ribbon use the URL to highlight the current section, including when you go Back or Forward.",
+        description: "The shared Next.js layout keeps navigation in place as you change pages. Both the desktop wheel and the mobile menu use the URL to highlight the current section, including when you go Back or Forward.",
       },
       {
         title: "Gesture handling",
-        description: "The desktop wheel tracks the angle of a drag across four 45° sectors. The mobile ribbon tracks horizontal distance. Release to snap to the nearest section, or select a link directly.",
+        description: "The desktop wheel tracks the angle of a drag across four 45° sectors. On mobile, swipe horizontally across the page. Release to snap to the nearest section, or select a link directly.",
       },
       {
         title: "Verification",
-        description: "Chromium and WebKit tests covered desktop wheel navigation, mobile ribbon looping, keyboard activation and browser history. Physical iPhone testing is still pending.",
+        description: "Chromium and WebKit tests covered desktop wheel navigation, mobile menu navigation, keyboard activation and browser history. Physical iPhone testing is still pending.",
       },
     ],
   },

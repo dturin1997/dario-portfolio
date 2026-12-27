@@ -41,11 +41,13 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/es");
     const nav = page.getByRole("navigation", { name: "Navegación principal" });
+    if (width < 1024) await page.getByRole("button", { name: "Menú" }).click();
     await nav.getByRole("link", { name: "Contacto" }).focus();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL("/es#contacto");
-    await expect(nav.locator('[aria-current="page"]')).toHaveAttribute("href", "#contacto");
+    const links = width < 1024 ? page.locator("dialog") : nav;
+    await expect(links.locator('[aria-current="page"]')).toHaveAttribute("href", "#contacto");
     await page.goBack();
-    await expect(nav.locator('[aria-current="page"]')).toHaveAttribute("href", "#perfil");
+    await expect(links.locator('[aria-current="page"]')).toHaveAttribute("href", "#perfil");
   });
 }

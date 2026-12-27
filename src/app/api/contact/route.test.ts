@@ -79,7 +79,7 @@ test("routes mail only to the portfolio owner with the visitor as reply-to", asy
     .mockResolvedValueOnce(Response.json({ id: "fixture" }));
   expect((await submit()).status).toBe(202);
   expect(JSON.parse(provider.mock.calls[1][1].body)).toMatchObject({
-    to: ["dj.turin@hotmail.com"],
+    to: ["dario@djturin.dev"],
     reply_to: "sender@example.org",
   });
 });

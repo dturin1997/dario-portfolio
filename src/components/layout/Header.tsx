@@ -1,3 +1,4 @@
+import { MobileMenu } from "../navigation/MobileMenu";
 import { Branding } from "@/components/layout/Branding";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 
@@ -18,6 +19,7 @@ export function Header() {
       <Branding />
 
       <SocialLinks className="hidden sm:flex" />
+      <MobileMenu />
     </header>
   );
 }

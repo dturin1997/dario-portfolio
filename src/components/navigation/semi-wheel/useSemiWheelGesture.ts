@@ -29,12 +29,14 @@ interface UseSemiWheelGestureOptions {
 
   rotation: number;
 
+  onProgress: (rotation: number) => void;
   onGestureComplete: (rotation: number) => void;
 }
 
 export function useSemiWheelGesture({
   center,
   rotation,
+  onProgress,
   onGestureComplete,
 }: UseSemiWheelGestureOptions) {
   const gestureRef = useRef<GestureState>(
@@ -275,6 +277,7 @@ const suppressClickRef = useRef(false);
     };
 
     setDragRotation(nextRotation);
+    onProgress(nextRotation);
   }
 
   /**
@@ -341,6 +344,7 @@ function handlePointerCancel(
   }
 
   suppressClickRef.current = true;
+  if (gesture.phase === "dragging") onGestureComplete(rotation);
 
   releaseGesture(event);
 }
@@ -362,6 +366,7 @@ function handlePointerCancel(
         event.pointerId,
       )
     ) {
+      if (gesture.phase === "dragging") onGestureComplete(rotation);
       resetGesture();
     }
   }
@@ -376,6 +381,7 @@ function handlePointerCancel(
 
     if (
       gesture.phase === "pending" &&
+      gesture.pointerType === "mouse" &&
       gesture.pointerId === event.pointerId &&
       !event.currentTarget.hasPointerCapture(
         event.pointerId,

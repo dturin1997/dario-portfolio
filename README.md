@@ -6,7 +6,7 @@ This Next.js and TypeScript portfolio gives visitors four destinations — About
 
 - On desktop, rotate the wheel to switch sections.
 - In short desktop windows, compact links keep the destinations visible.
-- On mobile, tap a destination or swipe the bottom ribbon to cycle through sections in either orientation.
+- On mobile, open the header menu or swipe horizontally across the page to cycle through sections in either orientation.
 
 ## Run locally
 

@@ -1,8 +1,8 @@
 # Known issues
 
-## Mobile bottom ribbon — physical verification pending
+## Mobile navigation — physical verification pending
 
-Below 1024 CSS pixels, a full-width navigation ribbon stays fixed at the bottom in portrait and landscape. It loops continuously in both directions. On a physical iPhone, check that swiping from Contact Info to About Me and back works, release snaps to the nearest section, and taps follow links. Check vertical scrolling and safe-area clearance after rotating the phone.
+Below 1024 CSS pixels, the header menu and horizontal swipes provide navigation. On a physical iPhone, check that swiping from Contact Info to About Me and back works, release snaps to the nearest section, and taps follow links. Check vertical scrolling and safe-area clearance after rotating the phone.
 
 The rotating SVG wheel is a desktop feature. Short desktop windows use compact links.
 
@@ -15,3 +15,9 @@ On a physical iPhone, the labels and icons appeared but dragging did not rotate 
 ### BUG-002 — Blurred wheel on iPhone
 
 The owner reported that the old mobile wheel appeared blurred. The original cause was never confirmed on a physical iPhone.
+
+## Interactive navigation verification
+
+To test page swipes, start near the middle or near either edge on noninteractive content. Leave the outermost 24 pixels for system gestures. On desktop, drag horizontally from empty space or rotate the wheel. Watch both pages during a reversal and release near the start to cancel. Verify that only completed gestures add a history entry.
+
+On a physical iPhone, check these gestures in portrait and landscape with Safari's toolbar both expanded and collapsed. Check that the outer edges still trigger native history navigation, that a vertical drag scrolls, and that cancelling leaves a contact draft intact. Confirm text remains sharp after release. WebKit automation cannot validate iOS compositing or system gestures.

@@ -23,7 +23,7 @@ test("read the resume and download the original PDF", async ({ page }) => {
 test("mobile contact links use the approved addresses", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/contact");
-  await expect(page.getByRole("link", { name: /Email/ })).toHaveAttribute("href", "mailto:dj.turin@hotmail.com");
+  await expect(page.getByRole("link", { name: /Email/ })).toHaveAttribute("href", "mailto:dario@djturin.dev");
   await expect(page.getByRole("link", { name: /Phone/ })).toHaveAttribute("href", "tel:+19188550180");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

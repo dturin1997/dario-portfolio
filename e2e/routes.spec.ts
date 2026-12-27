@@ -19,7 +19,8 @@ test("navigation adapts without horizontal overflow", async ({ page }) => {
     [1024, 1366], [1440, 900], [3440, 1440], [3840, 2160],
   ]) {
     await page.setViewportSize({ width, height });
-    await expect(page.locator("nav:visible a:visible")).toHaveCount(4);
+    await expect(page.locator("nav:visible a:visible")).toHaveCount(width < 1024 ? 0 : 4);
+    await expect(page.getByRole("button", { name: "Menu" })).toBeVisible({ visible: width < 1024 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth))
       .toBeLessThanOrEqual(width);
   }
@@ -33,28 +34,23 @@ test("filter and read a case study on a narrow phone", async ({ page }) => {
   await page.getByRole("button", { name: "Frontend" }).click();
   await page.getByRole("link", { name: "Developer portfolio" }).click();
   await expect(page).toHaveURL("/projects/portfolio");
-  await expect(page.locator("nav:visible [aria-current=page]")).toHaveAttribute("href", "/projects");
+  await expect(page.locator("dialog [aria-current=page]")).toHaveAttribute("href", "/projects");
   await expect(page.getByRole("heading", { name: "Architecture" })).toBeVisible();
 });
 
-test("scroll targets clear the mobile ribbon", async ({ page }) => {
+test("mobile footer has no fixed navigation or ribbon clearance", async ({ page }) => {
   await page.goto("/");
   for (const [width, height] of [
     [320, 568], [390, 844], [430, 932], [568, 320], [768, 1024],
   ]) {
     await page.setViewportSize({ width, height });
-    const navigation = page.locator(".app-navigation-region");
-    const padding = await page.evaluate(() =>
-      parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom)
-    );
-    expect(padding, `clearance at ${width}×${height}`).toBeGreaterThanOrEqual(
-      (await navigation.boundingBox())!.height
-    );
+    await expect(page.locator(".app-navigation-region")).toBeHidden();
+    await expect(page.locator(".app-footer-region")).toHaveCSS("padding-bottom", "0px");
     if (width < 640) {
       const link = page.locator("footer a").first();
       await link.evaluate(el => el.scrollIntoView({ block: "end", behavior: "instant" }));
       const box = (await link.boundingBox())!;
-      expect(box.y + box.height).toBeLessThanOrEqual((await navigation.boundingBox())!.y);
+      expect(box.y + box.height).toBeLessThanOrEqual(height);
     }
   }
 });
