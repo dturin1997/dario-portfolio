@@ -14,7 +14,10 @@ export function previewSection(position: number, release = false) {
   }));
 }
 
-const interactive = "a, button, input, textarea, select, form, summary, label, video, [contenteditable], [role=button], [draggable=true], dialog, nav";
+// Native editing, scrolling and modal controls own their gestures. Ordinary
+// links and buttons can still distinguish a horizontal touch drag from a tap.
+const nativeGestures = "dialog, nav, video, select, [contenteditable], input:focus, textarea:focus, input[type=range]";
+const mouseControls = "a, button, input, textarea, form, summary, label, [role=button], [draggable=true]";
 
 export function RouteTransition({ children }: { children: ReactNode }) {
   const { active, items, es } = usePortfolioNavigation();
@@ -163,16 +166,16 @@ export function RouteTransition({ children }: { children: ReactNode }) {
           event.altKey || event.shiftKey || timer || (frame && !returning) ||
           !(event.target instanceof Element) || !event.target.closest(".app-shell")) return;
 
-      // Project links, contact rows and labels cover much of the mobile viewport.
-      // Allow touch drags there while reserving focused editors for text selection.
-      const regionTouch = event.pointerType === "touch" && event.target.closest("[data-swipe-region]");
-      if (regionTouch) {
-        if (event.target.closest("input:focus, textarea:focus, select, [contenteditable]")) return;
-      } else if (event.target.closest(interactive)) return;
+      const target = event.target;
+      if (target.closest(nativeGestures)) return;
+      const code = target.closest("pre");
+      if (code && code.scrollWidth > code.clientWidth) return;
+
+      if (event.pointerType !== "touch" && target.closest(mouseControls)) return;
       if (event.pointerType !== "mouse") {
         const edge = Math.min(event.clientX, innerWidth - event.clientX);
         if (edge < 24 || (window.visualViewport?.scale ?? 1) !== 1) return;
-      } else if (Array.from(event.target.childNodes).some(node =>
+      } else if (Array.from(target.childNodes).some(node =>
         node.nodeType === Node.TEXT_NODE && node.textContent?.trim())) return;
       // Keep the browser from selecting text as a drag crosses a paragraph.
       // Mouse drags beginning on text or controls never reach this point.

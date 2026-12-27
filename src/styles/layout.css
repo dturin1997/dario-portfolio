@@ -173,6 +173,6 @@ html {
 }
 
 /* Scrollable controls establish their own touch-action boundary. */
-[data-swipe-region] :is(input, textarea):not(:focus) {
+.app-shell :is(input, textarea):not(:focus) {
   touch-action: pan-y pinch-zoom;
 }

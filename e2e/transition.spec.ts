@@ -85,3 +85,28 @@ test("center and inset touch drags navigate both ways and leave the Safari edge 
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
   await expect(page).toHaveURL("/");
 });
+
+for (const [path, selector, destination] of [
+  ["/", 'main a[href="/resume"]', "/contact"],
+  ["/resume", "main a[download]", "/"],
+  ["/projects", "main button", "/resume"],
+  ["/projects/portfolio", "main a", "/resume"],
+  ["/contact", "address a", "/projects"],
+  ["/es", "main a[download]", "/es#contacto"],
+]) {
+  test("touch swipes over controls on " + path, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path, { waitUntil: "networkidle" });
+    const target = page.locator(selector).first();
+    await target.scrollIntoViewIfNeeded();
+    // Dispatch to the control itself on both engines, including WebKit where
+    // the automation API provides native taps but no touch drag sequence.
+    for (const [type, x] of [["pointerdown", 60], ["pointermove", 205], ["pointerup", 205]] as const) {
+      await target.dispatchEvent(type, {
+        pointerType: "touch", pointerId: 7, isPrimary: true,
+        button: 0, clientX: x, clientY: 320,
+      });
+    }
+    await expect(page).toHaveURL(destination);
+  });
+}

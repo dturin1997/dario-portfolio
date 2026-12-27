@@ -35,7 +35,7 @@ export default function SpanishPortfolio() {
         <p>Durante mis prácticas, diseñé y desarrollé desde cero dos páginas de aterrizaje para Conexo en WordPress, adapté el diseño a distintos tamaños de pantalla con HTML y CSS e incorporé validación de formularios con JavaScript.</p>
         <p>Estudié Diseño y Desarrollo de Software en Tecsup, Lima, Perú (2020–2023). Hablo español nativo e inglés avanzado.</p>
       </section>
-      <section data-swipe-region id="proyectos" className="scroll-mt-8 space-y-5">
+      <section id="proyectos" className="scroll-mt-8 space-y-5">
         <h2 className="text-3xl">Proyectos</h2>
         {projects.filter(item => summaries[item.slug]).map(item => (
           <GlassCard key={item.slug}>
@@ -49,7 +49,7 @@ export default function SpanishPortfolio() {
           </GlassCard>
         ))}
       </section>
-      <section data-swipe-region id="contacto" className="scroll-mt-8 space-y-4">
+      <section id="contacto" className="scroll-mt-8 space-y-4">
         <h2 className="text-3xl">Contacto</h2>
         <p>Puedes escribirme en inglés o español a <a className="underline" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</p>
         <ContactForm language="es" siteKey={contactConfig()?.siteKey} />
