@@ -26,7 +26,7 @@ export function Footer() {
         </p>
       </div>
 
-      <SocialLinks className="sm:hidden" />
+      <SocialLinks className="sm:ml-auto sm:self-end lg:hidden" />
     </footer>
   );
 }

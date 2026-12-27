@@ -100,7 +100,7 @@ export function RouteTransition({ children }: { children: ReactNode }) {
 
     function paint(value: number) {
       position = value;
-      // Adjacent layers stay exactly one page width apart at every angle.
+      // Each step includes the page gutter, so the gap stays constant during a drag.
       const start = Math.trunc(value);
       const end = start + (Math.sign(value) || 1);
       const progress = Math.abs(value - start);
@@ -113,7 +113,7 @@ export function RouteTransition({ children }: { children: ReactNode }) {
 
       function layer(node: HTMLElement, offset: number, opacity: number) {
         if (node !== content && node.parentNode !== stage) stage.append(node);
-        node.style.transform = "translateX(" + offset * 100 + "%)";
+        node.style.transform = `translateX(calc((100% + var(--page-gutter)) * ${offset}))`;
         node.style.opacity = String(opacity);
       }
 
