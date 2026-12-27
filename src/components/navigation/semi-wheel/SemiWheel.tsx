@@ -1,10 +1,8 @@
 "use client";
 
-import { useId } from "react";
+import { useEffect, useId, useState } from "react";
 import { usePortfolioNavigation } from "@/components/navigation/usePortfolioNavigation";
-import {
-  useRouter,
-} from "next/navigation";
+import { previewSection } from "../RouteTransition";
 
 import { CodeXml } from "lucide-react";
 
@@ -24,7 +22,6 @@ import {
 
 import {
   getVisibleSectorPositions,
-  getIndexFromRotation,
   snapRotation,
 } from "./semi-wheel.rotation";
 
@@ -43,7 +40,7 @@ export function SemiWheel({
 }: SemiWheelProps) {
   const { items: navigationItems, active: activeIndex, es, SectionLink } = usePortfolioNavigation();
   
-  const router = useRouter();
+
 
   const clipId = useId();
 
@@ -72,50 +69,38 @@ export function SemiWheel({
       ? -activeIndex * sectionAngle
       : 0;
   
-      /**
-       * Selects the nearest navigation section
-       * after a completed drag gesture.
-       */
-      function handleGestureComplete(
-        finalRotation: number,
-      ) {
-        const snappedRotation = snapRotation(
-          finalRotation,
-          sectionAngle,
-        );
+  const [position, setPosition] = useState(0);
+  useEffect(() => {
+    function sync(event: Event) {
+      setPosition((event as CustomEvent<number>).detail);
+    }
+    window.addEventListener("portfolio-position", sync);
+    return () => window.removeEventListener("portfolio-position", sync);
+  }, []);
 
-        const targetIndex = getIndexFromRotation(
-          snappedRotation,
-          sectionAngle,
-          navigationItems.length,
-        );
-
-        const targetItem =
-          navigationItems[targetIndex];
-
-        if (targetIndex === activeIndex) {
-          return;
-        }
-
-        if (es) window.location.hash = targetItem.href;
-        else router.push(targetItem.href);
-      }
+  function handleGestureComplete(finalRotation: number) {
+    const snapped = snapRotation(finalRotation, sectionAngle);
+    previewSection((rotation - snapped) / sectionAngle, true);
+  }
 
   const {
     phase,
-    visualRotation,
+    visualRotation: dragRotation,
     handlers,
   } = useSemiWheelGesture({
     center: layout.center,
 
     rotation,
 
+    onProgress: angle => previewSection((rotation - angle) / sectionAngle),
     onGestureComplete: handleGestureComplete,
   });
 
   /**
    * Calculate the currently visible sector positions.
    */
+  const visualRotation = phase === "dragging"
+    ? dragRotation : rotation - position * sectionAngle;
   const visibleSectors = getVisibleSectorPositions(
     visualRotation,
     layout.startAngle,

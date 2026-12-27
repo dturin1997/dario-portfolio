@@ -172,3 +172,48 @@ html {
     pointer-events: none;
   }
 }
+.app-shell {
+  touch-action: pan-y pinch-zoom;
+  overflow-x: clip;
+}
+
+.app-main-content {
+  position: relative;
+}
+
+.route-preview {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  padding-block: inherit;
+}
+
+.route-preview > * {
+  position: absolute;
+  width: 100%;
+}
+
+.mobile-menu {
+  margin: auto;
+  width: min(20rem, 92vw);
+  max-height: 90dvh;
+  color: var(--foreground);
+  background-color: rgb(33 29 36 / 92%);
+}
+
+.mobile-menu::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+@media (max-width: 639px) {
+  .app-header > a {
+    flex: 1;
+  }
+}
+
+@supports (-webkit-touch-callout: none) {
+  .app-navigation-region {
+    backdrop-filter: none;
+  }
+}

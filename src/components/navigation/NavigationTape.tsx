@@ -1,7 +1,7 @@
 "use client";
 
 import { usePortfolioNavigation } from "@/components/navigation/usePortfolioNavigation";
-import { useRouter } from "next/navigation";
+import { previewSection } from "./RouteTransition";
 import { useLayoutEffect, useRef, type PointerEvent } from "react";
 
 import { navigationIcons } from "./navigation-icons";
@@ -17,7 +17,6 @@ type Drag = { id: number; start: number; width: number; moved: boolean };
 
 export function NavigationTape() {
   const { items: navigationItems, active: current, es, SectionLink } = usePortfolioNavigation();
-  const router = useRouter();
   const active = Math.max(0, current);
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
@@ -80,6 +79,7 @@ export function NavigationTape() {
       }
     }
     offset.current = (distance / gesture.width) % count;
+    previewSection(-offset.current);
     if (track.current) {
       track.current.style.transform = `translateX(${offset.current * 100 / count}%)`;
     }
@@ -93,11 +93,10 @@ export function NavigationTape() {
     const distance = (gesture.start - event.clientX) / gesture.width;
     const shift = cancelled ? 0 : Math.round(distance % count);
     const target = wrap(active + shift);
+    previewSection(shift, true);
     if (target === active) snap(shift);
     else {
       pending.current = shift;
-      if (es) window.location.hash = navigationItems[target].href;
-      else router.push(navigationItems[target].href);
     }
   }
 
@@ -117,7 +116,7 @@ export function NavigationTape() {
         if (event.target === event.currentTarget) finish(event, true);
       }}
       onPointerLeave={event => {
-        if (!event.currentTarget.hasPointerCapture(event.pointerId)) finish(event, true);
+        if (event.pointerType === "mouse" && !event.currentTarget.hasPointerCapture(event.pointerId)) finish(event, true);
       }}
       onClickCapture={event => {
         if (suppressClick.current && event.detail) {

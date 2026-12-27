@@ -245,3 +245,10 @@
 .decorativeSector .sectorContent {
   pointer-events: none;
 }
+@supports (-webkit-touch-callout: none) {
+  .glassBackdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(42 37 45 / 75%);
+  }
+}

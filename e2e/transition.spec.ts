@@ -1,0 +1,79 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test("mouse previews both neighbours, reverses, cancels and commits once", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const main = page.locator("main");
+  const box = (await main.boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + 10;
+  const preview = page.locator(".route-preview > div");
+  const live = page.locator("[data-route-live]");
+  const before = await page.evaluate(() => history.length);
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 270, y);
+  await expect(preview).toContainText("TIVIT");
+  await expect(preview).toHaveCSS("opacity", "0.5");
+  await expect(live).toHaveCSS("opacity", "0.5");
+  await page.mouse.move(x + 200, y);
+  await expect(preview).toContainText("Email");
+  await page.mouse.move(x + 40, y);
+  await page.mouse.up();
+  await expect(preview).toHaveCount(0);
+  await expect(live).toHaveCSS("opacity", "1");
+  await page.mouse.down();
+  await page.mouse.move(x - 220, y);
+  await page.mouse.up();
+  await expect(page).toHaveURL("/resume");
+  expect(await page.evaluate(() => history.length)).toBe(before + 1);
+  await page.goBack();
+  await expect(page).toHaveURL("/");
+});
+
+test("glass menu traps focus, dismisses and selects a section", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const button = page.getByRole("button", { name: "Menu" });
+  await button.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  expect((await new AxeBuilder({ page }).include("dialog").analyze()).violations).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(button).toBeFocused();
+  await button.click();
+  await dialog.getByText("Projects").click();
+  await expect(page).toHaveURL("/projects");
+  await expect(dialog).toBeHidden();
+});
+
+test("portrait, landscape and wide screens fit", async ({ page }) => {
+  await page.goto("/");
+  for (const [width, height] of [[320, 568], [844, 390], [768, 1024], [1080, 1920], [3840, 2160]]) {
+    await page.setViewportSize({ width, height });
+    await expect(page.locator("svg[data-rotation]")).toBeVisible({ visible: width >= 1024 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
+
+test("inset touch drags navigate both ways and leave the Safari edge alone", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "CDP provides native touch sequences");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const session = await page.context().newCDPSession(page);
+  async function drag(start: number, dx: number) {
+    for (let i = 0; i <= 8; i++) {
+      await session.send("Input.dispatchTouchEvent", {
+        type: i ? "touchMove" : "touchStart",
+        touchPoints: [{ x: start + dx * i / 8, y: 125 }],
+      });
+    }
+    await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  }
+  await drag(8, 160);
+  await expect(page.locator(".route-preview > *")).toHaveCount(0);
+  await drag(350, -160);
+  await expect(page).toHaveURL("/resume");
+  await drag(40, 160);
+  await expect(page).toHaveURL("/");
+});

@@ -1,3 +1,4 @@
+import { RouteTransition } from "@/components/navigation/RouteTransition";
 import { Suspense, type ReactNode } from "react";
 
 import { Header } from "@/components/layout/Header";
@@ -55,7 +56,7 @@ export function AppShell({
           tabIndex={-1}
           className="app-main-content"
         >
-          {children}
+          <RouteTransition>{children}</RouteTransition>
         </main>
       </div>
 
