@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { siteConfig } from "../src/config/site";
 
 for (const route of ["/", "/resume", "/projects", "/projects/portfolio", "/projects/instaverse", "/projects/best-online-shop", "/contact"]) {
   test(route + " has accessible content", async ({ page }) => {
@@ -128,16 +129,19 @@ test("header actions share one compact row on tablets and landscape phones", asy
   }
 });
 
-test("tablet and landscape footer repeats the header profiles at bottom right", async ({ page }) => {
+test("footer profiles stay at bottom right from small phones through 4K", async ({ page }) => {
   await page.goto("/");
   const footer = page.getByRole("contentinfo");
-  for (const [width, height] of [[768, 1024], [844, 390]]) {
+  for (const [width, height] of [
+    [320, 568], [390, 844], [568, 320], [768, 1024], [844, 390],
+    [1024, 768], [1080, 1920], [1440, 900], [3440, 1440], [3840, 2160],
+  ]) {
     await page.setViewportSize({ width, height });
     for (const name of ["GitHub profile", "LinkedIn profile"]) {
       const link = footer.getByRole("link", { name });
       await expect(link).toBeVisible();
-      const header = page.getByRole("banner").getByRole("link", { name });
-      await expect(link).toHaveAttribute("href", (await header.getAttribute("href"))!);
+      await expect(link).toHaveAttribute("href", name === "GitHub profile"
+        ? siteConfig.socialLinks.github : siteConfig.socialLinks.linkedin);
     }
     const last = (await footer.getByRole("link", { name: "LinkedIn profile" }).boundingBox())!;
     const bounds = (await footer.boundingBox())!;
