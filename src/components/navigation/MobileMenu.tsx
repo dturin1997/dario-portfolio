@@ -24,7 +24,7 @@ export function MobileMenu() {
             const Icon = navigationIcons[item.id];
             return (
               <SectionLink key={item.id} href={item.href} aria-current={active === index ? "page" : undefined}
-                className="flex min-h-12 items-center gap-3 rounded-xl px-4 aria-current:bg-accent-active"
+                className="flex min-h-12 items-center gap-3 rounded-xl px-4"
                 onClick={() => panel.current?.close()}>
                 <Icon size={20} aria-hidden />{item.label}
               </SectionLink>

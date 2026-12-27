@@ -45,7 +45,6 @@ export function RouteTransition({ children }: { children: ReactNode }) {
       position = 0;
       content.style.removeProperty("transform");
       content.style.removeProperty("opacity");
-
       stage.replaceChildren();
     }
 
@@ -82,6 +81,7 @@ export function RouteTransition({ children }: { children: ReactNode }) {
 
     function paint(value: number) {
       position = value;
+      // Adjacent layers stay exactly one page width apart at every angle.
       const start = Math.trunc(value);
       const end = start + (Math.sign(value) || 1);
       const progress = Math.abs(value - start);
@@ -94,7 +94,7 @@ export function RouteTransition({ children }: { children: ReactNode }) {
 
       function layer(node: HTMLElement, offset: number, opacity: number) {
         if (node !== content && node.parentNode !== stage) stage.append(node);
-        node.style.transform = "translateX(" + offset * 34 + "%)";
+        node.style.transform = "translateX(" + offset * 100 + "%)";
         node.style.opacity = String(opacity);
       }
 
@@ -153,6 +153,8 @@ export function RouteTransition({ children }: { children: ReactNode }) {
         if (edge < 24 || edge > 68 || visualViewport?.scale !== 1) return;
       } else if (Array.from(event.target.childNodes).some(node =>
         node.nodeType === Node.TEXT_NODE && node.textContent?.trim())) return;
+      // Keep the browser from selecting text as a drag crosses a paragraph.
+      // Drags beginning on text or controls never reach this point.
       if (event.pointerType === "mouse" && event.cancelable) event.preventDefault();
       pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, moving: false };
     }, { signal });
@@ -174,7 +176,6 @@ export function RouteTransition({ children }: { children: ReactNode }) {
         }
       }
       update(Math.max(-1, Math.min(1, dx / Math.min(innerWidth * 0.7, 540))), false);
-
     }, { signal });
 
     function finish(event: PointerEvent) {

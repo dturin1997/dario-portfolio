@@ -39,8 +39,6 @@ export function SemiWheel({
   orientation = "desktop",
 }: SemiWheelProps) {
   const { items: navigationItems, active: activeIndex, es, SectionLink } = usePortfolioNavigation();
-  
-
 
   const clipId = useId();
 

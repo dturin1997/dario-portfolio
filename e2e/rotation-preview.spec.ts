@@ -24,6 +24,9 @@ test("wheel angle controls both route layers before snapping", async ({ page }) 
   expect(await page.locator("[data-route-live]").evaluate(
     node => Number(getComputedStyle(node).opacity),
   )).toBeCloseTo(1 - progress);
+  const outgoingBox = (await page.locator("[data-route-live]").boundingBox())!;
+  const incomingBox = (await incoming.boundingBox())!;
+  expect(outgoingBox.x + outgoingBox.width).toBeCloseTo(incomingBox.x, 1);
   await expect(page).toHaveURL("/");
   await page.mouse.up();
   await expect(page).toHaveURL("/resume");

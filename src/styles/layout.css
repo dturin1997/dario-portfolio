@@ -3,6 +3,7 @@
 .app-shell {
   display: flex;
   flex-direction: column;
+  touch-action: pan-y pinch-zoom;
 
   min-height: 100dvh;
 }
@@ -17,6 +18,7 @@
 /* Main content */
 
 .app-main-content {
+  position: relative;
   min-width: 0;
 
   padding-block: clamp(2rem, 5vw, 4rem);
@@ -172,13 +174,9 @@ html {
     pointer-events: none;
   }
 }
-.app-shell {
-  touch-action: pan-y pinch-zoom;
-  overflow-x: clip;
-}
 
-.app-main-content {
-  position: relative;
+.app-main-content:has(.route-preview:not(:empty)) {
+  overflow: clip;
 }
 
 .route-preview {
@@ -200,6 +198,10 @@ html {
   max-height: 90dvh;
   color: var(--foreground);
   background-color: rgb(33 29 36 / 92%);
+}
+
+.mobile-menu [aria-current="page"] {
+  background: var(--accent-active);
 }
 
 .mobile-menu::backdrop {
