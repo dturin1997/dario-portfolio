@@ -127,3 +127,21 @@ test("header actions share one compact row on tablets and landscape phones", asy
     expect(github.y).toBeCloseTo(menu.y);
   }
 });
+
+test("tablet and landscape footer repeats the header profiles at bottom right", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  for (const [width, height] of [[768, 1024], [844, 390]]) {
+    await page.setViewportSize({ width, height });
+    for (const name of ["GitHub profile", "LinkedIn profile"]) {
+      const link = footer.getByRole("link", { name });
+      await expect(link).toBeVisible();
+      const header = page.getByRole("banner").getByRole("link", { name });
+      await expect(link).toHaveAttribute("href", (await header.getAttribute("href"))!);
+    }
+    const last = (await footer.getByRole("link", { name: "LinkedIn profile" }).boundingBox())!;
+    const bounds = (await footer.boundingBox())!;
+    expect(last.x + last.width).toBeCloseTo(bounds.x + bounds.width);
+    expect(bounds.y + bounds.height - last.y - last.height).toBeCloseTo(24);
+  }
+});

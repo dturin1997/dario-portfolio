@@ -27,7 +27,9 @@ test("wheel angle controls both route layers before snapping", async ({ page }) 
   const outgoingBox = (await page.locator("[data-route-live]").boundingBox())!;
   const incomingBox = (await incoming.boundingBox())!;
   // WebKit rounds transformed bounds independently to fractional CSS pixels.
-  expect(Math.abs(outgoingBox.x + outgoingBox.width - incomingBox.x)).toBeLessThan(1);
+  const gap = incomingBox.x - outgoingBox.x - outgoingBox.width;
+  const gutter = await page.locator(".app-shell").evaluate(el => parseFloat(getComputedStyle(el).paddingLeft));
+  expect(Math.abs(gap - gutter)).toBeLessThan(1);
   await expect(page).toHaveURL("/");
   await page.mouse.up();
   await expect(page).toHaveURL("/resume");
